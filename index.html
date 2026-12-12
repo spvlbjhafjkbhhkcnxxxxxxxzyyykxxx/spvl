@@ -655,10 +655,10 @@ tbody tr:last-child td{border-bottom:none;}
 /* New invoice print layout — themeable via CSS variables set inline on .pdoc2 */
 .pdoc2{
   --ph-font:'Calibri','Carlito',sans-serif;
-  --ph-primary:#1F4E5F;
+  --ph-primary:#00072D;
   --ph-border:#333;
   --ph-border-w:1px;
-  --ph-header-bg:#2E75B6;
+  --ph-header-bg:#00072D;
   --ph-header-text:#fff;
   --ph-transform:uppercase;
   font-family:var(--ph-font);
@@ -981,9 +981,9 @@ function isRealInvoice(inv){ return docType(inv)==='invoice'; }
    ============================================================ */
 const PDF_THEMES = {
   classic: {
-    name:'Classic Navy', swatch:'#1F4E5F',
-    font:"'Calibri','Carlito',sans-serif", primary:'#1F4E5F', border:'#333', borderW:'1px',
-    headerBg:'#2E75B6', headerText:'#fff', transform:'uppercase',
+    name:'SPVL Navy', swatch:'#00072D',
+    font:"'Calibri','Carlito',sans-serif", primary:'#00072D', border:'#333', borderW:'1px',
+    headerBg:'#00072D', headerText:'#fff', transform:'uppercase',
   },
   minimal: {
     name:'Modern Minimal', swatch:'#2E75B6',
@@ -1006,9 +1006,9 @@ const PDF_THEMES = {
     headerBg:'#6B1420', headerText:'#fff', transform:'none',
   },
   letterhead: {
-    name:'Letterhead Style', swatch:'#1F4E5F',
-    font:"'Calibri','Carlito',sans-serif", primary:'#1F4E5F', border:'#333', borderW:'1px',
-    headerBg:'#2E75B6', headerText:'#fff', transform:'uppercase', layout:'letterhead',
+    name:'Letterhead Style', swatch:'#00072D',
+    font:"'Calibri','Carlito',sans-serif", primary:'#00072D', border:'#333', borderW:'1px',
+    headerBg:'#00072D', headerText:'#fff', transform:'uppercase', layout:'letterhead',
   },
   billofsupply: {
     name:'Bill of Supply (Teal)', swatch:'#0F766E',
@@ -4282,7 +4282,7 @@ function printInvoiceById(id, includeSignature, themeKey, mode){
                        : `<td style="text-align:center;">${(g.gstPercent/2)}%</td><td style="text-align:right;">${inr(g.cgst)}</td><td style="text-align:center;">${(g.gstPercent/2)}%</td><td style="text-align:right;">${inr(g.sgst)}</td>`}
             <td style="text-align:right;">${inr(g.taxable+g.cgst+g.sgst+g.igst)}</td>
           </tr>`).join('')}
-          <tr style="border-top:1.5px solid #333;color:#1F4E5F;">
+          <tr style="border-top:1.5px solid #333;color:var(--ph-primary);">
             <td>Total</td><td style="text-align:right;">${inr(inv.taxable_total)}</td>
             ${showIgst ? `<td></td><td style="text-align:right;">${inr(inv.igst_total)}</td>`
                        : `<td></td><td style="text-align:right;">${inr(inv.cgst_total)}</td><td></td><td style="text-align:right;">${inr(inv.sgst_total)}</td>`}
