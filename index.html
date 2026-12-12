@@ -309,33 +309,53 @@ tbody tr:last-child td{border-bottom:none;}
 .boot-spinner{width:34px;height:34px;border-radius:50%;border:3px solid #D6E0F7;border-top-color:var(--blue);animation:spin .8s linear infinite;}
 @keyframes spin{to{transform:rotate(360deg);}}
 
-/* PIN gate */
-.gate-wrap{min-height:calc(var(--vh) * 100);display:grid;grid-template-columns:1.05fr 1fr;background:#fff;}
-.gate-art{
-  position:relative;overflow:hidden;color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;
-  background:
-    radial-gradient(600px 380px at 20% 10%, rgba(120,160,255,.35), transparent 60%),
-    radial-gradient(700px 500px at 90% 100%, rgba(47,91,211,.45), transparent 60%),
-    linear-gradient(155deg,#071534 0%,#0F2557 55%,#1E3A8A 100%);
-}
-.gate-art::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);}
-.gate-art > *{position:relative;z-index:1;}
-.gate-art .ga-brand{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-weight:800;font-size:18px;}
-.gate-art .ga-brand .brand-badge{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);}
-.gate-art h1{color:#fff;font-size:38px;line-height:1.12;font-weight:800;max-width:440px;}
-.gate-art p{color:#C3D3F7;font-size:14.5px;line-height:1.6;max-width:420px;margin:14px 0 0;}
-.gate-art .ga-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;}
-.gate-art .ga-chips span{font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);}
-.gate-art .ga-foot{font-size:12px;color:#9DB4E8;}
-.gate-side{display:flex;align-items:center;justify-content:center;padding:32px 20px;}
-.gate-card{max-width:360px;width:100%;animation:gateIn .35s var(--ease);}
-@keyframes gateIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
-.gate-card .gate-lock{width:52px;height:52px;border-radius:15px;background:var(--blue-light);color:var(--blue);display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
-.gate-card .gate-lock svg{width:26px;height:26px;}
-.gate-card h2{margin-bottom:6px;font-size:26px;font-weight:800;}
-.gate-card .pin-input{font-size:26px;letter-spacing:14px;text-align:center;font-family:var(--font-head);font-weight:700;padding:14px;border-radius:14px;}
-.gate-card .btn{padding:13px;font-size:14.5px;border-radius:12px;}
-.gate-error{color:var(--red);font-size:12.5px;margin:6px 0 10px;min-height:16px;font-weight:500;}
+/* Login (glass) */
+.lgA{min-height:calc(var(--vh) * 100);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#00072D;color:#fff;padding:110px 20px 80px;}
+.lgA .blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;animation:lgFloat 14s ease-in-out infinite alternate;pointer-events:none;}
+.lgA .b1{width:620px;height:620px;background:#0A2472;left:-160px;top:-160px;}
+.lgA .b2{width:520px;height:520px;background:#1E50D8;right:-120px;bottom:-140px;animation-delay:-5s;opacity:.45;}
+.lgA .b3{width:340px;height:340px;background:#5B8CFF;left:45%;top:8%;opacity:.25;animation-delay:-9s;}
+@keyframes lgFloat{to{transform:translate(60px,40px) scale(1.08);}}
+.lgA .lg-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);}
+.lgA .lg-top{position:absolute;top:34px;left:44px;right:44px;display:flex;justify-content:space-between;align-items:center;z-index:2;}
+.lgA .lg-brand{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-weight:800;font-size:20px;}
+.lgA .lg-mark{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:var(--font-head);background:linear-gradient(140deg,#5B8CFF,#0A2472);box-shadow:0 8px 24px -6px rgba(91,140,255,.6),inset 0 1px 0 rgba(255,255,255,.35);}
+.lgA .lg-help{font-size:13px;color:#A9B8E8;}
+.lgA .gate-card{position:relative;z-index:2;width:560px;max-width:100%;padding:56px 54px 50px;border-radius:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 80px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12);animation:gateIn .4s var(--ease);}
+@keyframes gateIn{from{opacity:0;transform:translateY(10px) scale(.98);}to{opacity:1;transform:none;}}
+.lgA .gate-card h2{font-size:30px;font-weight:800;color:#fff;margin:0;}
+.lgA .lg-sub{color:#B8C5EE;font-size:14px;margin:10px 0 32px;line-height:1.55;}
+.lgA .lg-sub b{color:#fff;}
+.lgA label{color:#C8D3F5;}
+.lgA .lg-inp{position:relative;margin-bottom:18px;}
+.lgA .lg-inp > svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#8EA2DC;pointer-events:none;}
+.lgA input[type=email],.lgA input[type=password],.lgA input[type=text]{width:100%;height:58px;border-radius:15px;border:1px solid rgba(255,255,255,.16);background:rgba(0,7,45,.45);color:#fff;font-size:15px;padding:0 16px;outline:none;}
+.lgA .lg-inp input{padding:0 46px 0 44px !important;}
+.lgA input::placeholder{color:#7F90C4;}
+.lgA input:hover{border-color:rgba(255,255,255,.28);}
+.lgA input:focus{border-color:#5B8CFF;box-shadow:0 0 0 4px rgba(91,140,255,.22);}
+.lgA input:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 40px #0b1546 inset;caret-color:#fff;}
+.lgA .lg-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:none;background:none;color:#8EA2DC;border-radius:10px;display:flex;align-items:center;justify-content:center;}
+.lgA .lg-eye:hover{color:#fff;background:rgba(255,255,255,.08);}
+.lgA .lg-eye svg{width:18px;height:18px;}
+.lgA .lg-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#B8C5EE;margin:6px 0 10px;gap:10px;flex-wrap:wrap;}
+.lgA .lg-row label{display:flex;gap:8px;align-items:center;margin:0;font-weight:500;color:#B8C5EE;cursor:pointer;}
+.lgA .lg-row input{accent-color:#5B8CFF;width:15px;height:15px;}
+.lgA .lg-forgot{color:#B8C5EE;cursor:pointer;}
+.lgA .lg-forgot:hover{color:#fff;}
+.lgA .gate-error{color:#FF9C94;font-size:13px;margin:8px 0 12px;min-height:18px;font-weight:500;}
+.lgA .lg-btn{width:100%;height:58px;border:none;border-radius:14px;font-size:15.5px;font-weight:700;color:#00072D;background:linear-gradient(180deg,#fff,#DCE5FF);box-shadow:0 10px 30px -8px rgba(91,140,255,.65);display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .1s,filter .15s;}
+.lgA .lg-btn:hover{filter:brightness(1.04);}
+.lgA .lg-btn:active{transform:scale(.98);}
+.lgA .lg-btn[disabled]{opacity:.7;cursor:wait;}
+.lgA .lg-btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:none;}
+.lgA .lg-trust{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:#A9B8E8;}
+.lgA .lg-trust span{display:flex;gap:6px;align-items:center;}
+.lgA .lg-trust i{width:6px;height:6px;border-radius:50%;background:#5EE38F;display:inline-block;}
+.lgA .lg-copy{position:absolute;bottom:24px;left:20px;right:20px;text-align:center;font-size:12px;color:#6E80B8;z-index:2;}
+.lgA .gate-lock{width:52px;height:52px;border-radius:15px;background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+.lgA .gate-lock svg{width:26px;height:26px;}
+@media(prefers-reduced-motion:reduce){.lgA .blob{animation:none;}}
 .config-error{max-width:640px;margin:60px auto;padding:0 16px;}
 .config-error pre{background:#0F1E2E;color:#C7D6E0;padding:16px;border-radius:10px;overflow-x:auto;font-size:12.5px;}
 
@@ -531,11 +551,11 @@ tbody tr:last-child td{border-bottom:none;}
   .modal-box{max-width:100%;border-radius:20px 20px 0 0;max-height:calc(var(--vh) * 92);}
   .toast-wrap{left:14px;right:14px;bottom:86px;align-items:stretch;}
 
-  .gate-wrap{grid-template-columns:1fr;}
-  .gate-art{padding:28px 22px;min-height:auto;}
-  .gate-art h1{font-size:24px;}
-  .gate-art .ga-foot,.gate-art .ga-chips{display:none;}
-  .gate-art p{font-size:13px;}
+  .lgA{padding:96px 16px 70px;align-items:flex-start;}
+  .lgA .lg-top{top:22px;left:18px;right:18px;}
+  .lgA .lg-help{display:none;}
+  .lgA .gate-card{padding:30px 22px 24px;border-radius:22px;}
+  .lgA .gate-card h2{font-size:26px;}
 }
 
 
@@ -1009,18 +1029,25 @@ async function createLogin(email, password, fullName){
 function authShell(inner){
   const name = escapeHtml(CONFIG.APP_NAME||'Billing');
   return `
-    <div class="gate-wrap">
-      <div class="gate-art">
-        <div class="ga-brand"><div class="brand-badge">${name.slice(0,1)}</div>${name}</div>
-        <div>
-          <h1>Billing, ledgers &amp; GST invoices. One place.</h1>
-          <p>Proposals, proforma and tax invoices, payments, client ledgers and e-way bills, for every company you run.</p>
-          <div class="ga-chips"><span>Unlimited companies</span><span>Unlimited users</span><span>Page-wise access</span><span>Live sync</span></div>
-        </div>
-        <div class="ga-foot">© ${new Date().getFullYear()} ${name}</div>
-      </div>
-      <div class="gate-side"><div class="gate-card">${inner}</div></div>
+    <div class="lgA">
+      <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="lg-grid"></div>
+      <div class="lg-top"><div class="lg-brand"><div class="lg-mark">${name.slice(0,1)}</div>${name}</div></div>
+      <div class="gate-card">${inner}</div>
     </div>`;
+}
+const MAIL_SVG = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="m3 5.5 7 5 7-5"/></svg>`;
+const USER_SVG = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="7" r="3.2"/><path d="M3.8 17c.6-3.2 3.1-5 6.2-5s5.6 1.8 6.2 5"/></svg>`;
+const EYE_SVG = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10Z"/><circle cx="10" cy="10" r="2.3"/></svg>`;
+const EYE_OFF_SVG = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l14 14"/><path d="M8.2 4.8A8 8 0 0 1 10 4.5c5 0 8 5.5 8 5.5a14 14 0 0 1-2.4 3M5.4 6.2A14 14 0 0 0 2 10s3 5.5 8 5.5a7.6 7.6 0 0 0 3.2-.7"/><path d="M8.4 8.4a2.3 2.3 0 0 0 3.2 3.2"/></svg>`;
+const PASS_ICON = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.3" y="9" width="11.4" height="8" rx="1.6"/><path d="M6.6 9V6.3a3.4 3.4 0 0 1 6.8 0V9"/></svg>`;
+function bindEyeToggles(){
+  document.querySelectorAll('.lg-eye').forEach(b=>b.addEventListener('click', ()=>{
+    const inp = b.parentElement.querySelector('input');
+    const show = inp.type==='password';
+    inp.type = show ? 'text' : 'password';
+    b.innerHTML = show ? EYE_OFF_SVG : EYE_SVG;
+    b.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  }));
 }
 const LOCK_SVG = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.3" y="9" width="11.4" height="8" rx="1.6"/><path d="M6.6 9V6.3a3.4 3.4 0 0 1 6.8 0V9"/></svg>`;
 
@@ -1029,25 +1056,30 @@ async function renderLoginScreen(){
   try{ const {data} = await sb.rpc('creator_exists'); hasCreator = data!==false; }catch(e){}
   if(!hasCreator){ renderCreatorSetupScreen(); return; }
   document.getElementById('root').innerHTML = authShell(`
-    <div class="gate-lock">${LOCK_SVG}</div>
     <h2>Welcome back</h2>
-    <p style="color:var(--text-muted);font-size:13.5px;margin:0 0 22px;">Sign in to ${escapeHtml(CONFIG.APP_NAME||'continue')}.</p>
-    <form id="loginForm">
-      <div class="field"><label>Email</label><input id="lgEmail" type="email" autocomplete="username" required autofocus></div>
-      <div class="field"><label>Password</label><input id="lgPass" type="password" autocomplete="current-password" required></div>
+    <p class="lg-sub">Sign in to continue to ${escapeHtml(CONFIG.APP_NAME||'your account')}</p>
+    <form id="loginForm" autocomplete="on">
+      <div class="lg-inp">${MAIL_SVG}<input id="lgEmail" type="email" autocomplete="username" placeholder="Email address" required autofocus></div>
+      <div class="lg-inp">${PASS_ICON}<input id="lgPass" type="password" autocomplete="current-password" placeholder="Password" required><button type="button" class="lg-eye" aria-label="Show password">${EYE_SVG}</button></div>
+      <div class="lg-row"><label><input type="checkbox" id="lgRemember" ${localStorage.getItem('spvl_remember')==='0'?'':'checked'}> Remember me</label><span class="lg-forgot" id="lgForgot">Forgot password?</span></div>
       <div class="gate-error" id="gateErr"></div>
-      <button class="btn btn-primary" style="width:100%;justify-content:center;" id="lgBtn" type="submit">Sign in</button>
+      <button class="lg-btn" id="lgBtn" type="submit">Sign in <span aria-hidden="true">→</span></button>
     </form>
-    <p class="hint" style="margin-top:18px;text-align:center;">Login aapko aapke Seller / Company admin se milega.</p>`);
+`);
+  bindEyeToggles();
+  document.getElementById('lgForgot').onclick = ()=>{ document.getElementById('gateErr').textContent = 'Apne Seller / Company admin se password reset karwayein.'; };
   document.getElementById('loginForm').addEventListener('submit', async e=>{
     e.preventDefault();
     const err = document.getElementById('gateErr'), btn = document.getElementById('lgBtn');
-    err.textContent=''; btn.disabled = true; btn.textContent='Signing in…';
+    err.textContent=''; btn.disabled = true; btn.innerHTML='Signing in…';
+    const remember = document.getElementById('lgRemember').checked;
+    localStorage.setItem('spvl_remember', remember?'1':'0');
+    sessionStorage.setItem('spvl_alive','1');
     const {error} = await sb.auth.signInWithPassword({
       email: document.getElementById('lgEmail').value.trim(),
       password: document.getElementById('lgPass').value,
     });
-    if(error){ err.textContent = error.message==='Invalid login credentials' ? 'Email ya password galat hai.' : error.message; btn.disabled=false; btn.textContent='Sign in'; return; }
+    if(error){ err.textContent = error.message==='Invalid login credentials' ? 'Email ya password galat hai.' : error.message; btn.disabled=false; btn.innerHTML='Sign in <span aria-hidden="true">→</span>'; return; }
     await afterSignIn();
   });
 }
@@ -1056,14 +1088,15 @@ function renderCreatorSetupScreen(){
   document.getElementById('root').innerHTML = authShell(`
     <div class="gate-lock">${LOCK_SVG}</div>
     <h2>First-time setup</h2>
-    <p style="color:var(--text-muted);font-size:13.5px;margin:0 0 20px;">Create the <b>Creator</b> account. This is the top owner who adds Sellers. This screen shows only once.</p>
+    <p class="lg-sub">Create the Creator account</p>
     <form id="setupForm">
-      <div class="field"><label>Your name</label><input id="suName" type="text" required autofocus></div>
-      <div class="field"><label>Email</label><input id="suEmail" type="email" autocomplete="username" required></div>
-      <div class="field"><label>Password (min 6)</label><input id="suPass" type="password" autocomplete="new-password" minlength="6" required></div>
+      <div class="lg-inp">${USER_SVG}<input id="suName" type="text" placeholder="Your name" required autofocus></div>
+      <div class="lg-inp">${MAIL_SVG}<input id="suEmail" type="email" autocomplete="username" placeholder="Email address" required></div>
+      <div class="lg-inp">${PASS_ICON}<input id="suPass" type="password" autocomplete="new-password" minlength="6" placeholder="Password (min 6)" required><button type="button" class="lg-eye" aria-label="Show password">${EYE_SVG}</button></div>
       <div class="gate-error" id="gateErr"></div>
-      <button class="btn btn-primary" style="width:100%;justify-content:center;" id="suBtn" type="submit">Create Creator account</button>
+      <button class="lg-btn" id="suBtn" type="submit">Create Creator account <span aria-hidden="true">→</span></button>
     </form>`);
+  bindEyeToggles();
   document.getElementById('setupForm').addEventListener('submit', async e=>{
     e.preventDefault();
     const err = document.getElementById('gateErr'), btn = document.getElementById('suBtn');
@@ -1087,10 +1120,10 @@ function renderCreatorSetupScreen(){
 
 function renderNoAccessScreen(msg){
   document.getElementById('root').innerHTML = authShell(`
-    <div class="gate-lock" style="background:var(--amber-bg);color:var(--amber);">${LOCK_SVG}</div>
+    <div class="gate-lock">${LOCK_SVG}</div>
     <h2>No access yet</h2>
-    <p style="color:var(--text-muted);font-size:13.5px;margin:0 0 20px;line-height:1.6;">${msg}</p>
-    <button class="btn" style="width:100%;justify-content:center;" id="naLogout">Sign out</button>`);
+    <p class="lg-sub">${msg}</p>
+    <button class="lg-btn ghost" id="naLogout">Sign out</button>`);
   document.getElementById('naLogout').onclick = logout;
 }
 
@@ -1416,7 +1449,7 @@ async function renderTeam(mount, actions){
     </div>` : ''}
     ${myRole()!=='creator' ? `<div class="dash-note">Aap sirf wahi pages aage de sakte ho jo aapke paas hain: ${myPg.map(p=>PAGES.find(x=>x.id===p).label).join(', ')||'none'}.</div>` : ''}
     ${ordered.length===0 ? `
-      <div class="card"><div class="empty-state"><div class="big">👥</div><h3>No one added yet</h3>
+      <div class="card"><div class="empty-state"><h3>No one added yet</h3>
         ${kids.length?`Start by adding a ${ROLE_LABEL[kids[0]].toLowerCase()}.<br><button class="btn btn-primary" style="margin-top:14px;" data-add-role="${kids[0]}">＋ Add ${ROLE_LABEL[kids[0]]}</button>`:''}
       </div></div>` : `
     <div class="table-wrap">
@@ -1777,7 +1810,7 @@ function renderDashboard(mount, actions){
   mount.innerHTML = `
     <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 14px;">
       <div>
-        <div style="font-size:13px;color:var(--text-muted);font-weight:500;">${greet}${firstName?', '+escapeHtml(firstName):''} 👋</div>
+        <div style="font-size:13px;color:var(--text-muted);font-weight:500;">${greet}${firstName?', '+escapeHtml(firstName):''}</div>
         <div style="font-family:var(--font-head);font-weight:800;font-size:17px;color:var(--navy);margin-top:2px;">${escapeHtml(STATE.settings?.business_name||'')}</div>
       </div>
     </div>
@@ -1809,7 +1842,7 @@ function renderDashboard(mount, actions){
     <div class="dash-main">
       <div class="card card-pad">
         <div class="section-title">Monthly Sales <span class="st-sub">${months.length?months.length+' month'+(months.length===1?'':'s'):''}</span></div>
-        ${months.length===0 ? '<div class="empty-state"><div class="big">📊</div>No invoices in this range.</div>' : `
+        ${months.length===0 ? '<div class="empty-state">No invoices in this range.</div>' : `
         <div class="chart-wrap">
           <div class="chart-grid"><span></span><span></span><span></span><span></span><span></span></div>
           <div class="chart-bars">
@@ -1851,7 +1884,7 @@ function renderDashboard(mount, actions){
     <div class="dash-main" style="margin-top:16px;">
       <div class="card card-pad">
         <div class="section-title">Recent Invoices ${canPage('invoices')?'<button class="link-btn" data-nav="invoices">View all →</button>':''}</div>
-        ${recent.length===0 ? `<div class="empty-state"><div class="big">🧾</div>No invoices yet.${canPage('invoice-form')?'<br><button class="btn btn-primary" style="margin-top:12px;" data-nav="invoice-form">Create your first invoice</button>':''}</div>` : `
+        ${recent.length===0 ? `<div class="empty-state">No invoices yet.${canPage('invoice-form')?'<br><button class="btn btn-primary" style="margin-top:12px;" data-nav="invoice-form">Create your first invoice</button>':''}</div>` : `
         <div class="table-wrap">
         <table class="responsive-cards">
           <thead><tr><th>Invoice No</th><th>Date</th><th>Client</th><th style="text-align:right;">Total</th><th>Status</th><th></th></tr></thead>
@@ -1874,7 +1907,7 @@ function renderDashboard(mount, actions){
 
       <div class="card card-pad">
         <div class="section-title">Top Clients <span class="st-sub">by value</span></div>
-        ${topClients.length===0 ? '<div class="empty-state"><div class="big">👥</div>No data yet.</div>' :
+        ${topClients.length===0 ? '<div class="empty-state">No data yet.</div>' :
           topClients.map(([cid,val])=>{
             const c = clientById(cid);
             const nm = c?c.name:'Unknown Client';
@@ -2177,12 +2210,12 @@ async function renderInvoiceForm(mount, actions){
         <input type="checkbox" id="f_include_sig" ${PRINT_INCLUDE_SIGNATURE?'checked':''}>
         <span style="font-size:12.5px;color:var(--text-muted);">Include signature</span>
       </label>
-      <button class="btn" data-action="view-current">👁 View PDF</button>
-      ${DRAFT.doc_type==='invoice' && STATE.settings.gst_registered!==false ? `<button class="btn" data-action="eway-current">🚚 E-Way Bill</button>` : ''}
-      <button class="btn" data-action="print-current">🖨 Print</button>` : ''}
+      <button class="btn" data-action="view-current">View PDF</button>
+      ${DRAFT.doc_type==='invoice' && STATE.settings.gst_registered!==false ? `<button class="btn" data-action="eway-current">E-Way Bill</button>` : ''}
+      <button class="btn" data-action="print-current">Print</button>` : ''}
     ${convertButtons.join('')}
     <button class="btn" data-action="cancel-form">Cancel</button>
-    <button class="btn btn-primary" data-action="save-invoice">💾 Save</button>
+    <button class="btn btn-primary" data-action="save-invoice">Save</button>
   `;
 
   const clientOptions = STATE.clients.map(c=>`<option value="${c.id}" ${DRAFT.client_id===c.id?'selected':''}>${escapeHtml(c.name)}</option>`).join('');
@@ -2330,7 +2363,7 @@ async function renderInvoiceForm(mount, actions){
 
     <div class="sticky-bottom-bar">
       <div><div class="amt-label">${isProposal?'Estimated Total':'Grand Total'}</div><div class="amt" id="stickyTotalAmt">₹0.00</div></div>
-      <button class="btn btn-primary" data-action="save-invoice">💾 Save</button>
+      <button class="btn btn-primary" data-action="save-invoice">Save</button>
     </div>
   `;
 
@@ -2750,7 +2783,7 @@ function openEwayModal(id){
   const lis = inv.line_items||[];
   const over = Number(inv.grand_total) >= EWAY_THRESHOLD;
   const body = `
-    <div class="eway-banner ${over?'warn':'ok'}">${over?'⚠ Invoice value ₹50,000 se zyada hai — e-way bill zaroori hai.':'Invoice ₹50,000 se kam hai — e-way bill optional hai.'}</div>
+    <div class="eway-banner ${over?'warn':'ok'}">${over?'Invoice value ₹50,000 se zyada hai — e-way bill zaroori hai.':'Invoice ₹50,000 se kam hai — e-way bill optional hai.'}</div>
     <datalist id="ew_units">${EWAY_UNITS.map(u=>`<option value="${u}">`).join('')}</datalist>
     <div class="eway-sec">Supplier (From)</div>
     <div class="field-row">
@@ -2784,9 +2817,9 @@ function openEwayModal(id){
     </div>
     <div class="field"><label>Valid Until</label><input id="ew_valid" type="date" value="${escapeHtml(ew.valid_until)}"></div>
     <div id="ew_msgs"></div>`;
-  const overlay = openModal('🚚 E-Way Bill — '+escapeHtml(inv.invoice_no), body,
+  const overlay = openModal('E-Way Bill — '+escapeHtml(inv.invoice_no), body,
     `<button class="btn" data-action="close-modal">Close</button>
-     <button class="btn" id="ew_save">💾 Save</button>
+     <button class="btn" id="ew_save">Save</button>
      <button class="btn btn-primary" id="ew_json">⬇ Download JSON</button>`);
   overlay.querySelectorAll('[data-action="close-modal"]').forEach(b=>b.addEventListener('click', closeModal));
   overlay.querySelector('#ew_mode').value = String(ew.mode||'1');
@@ -2837,9 +2870,9 @@ function openEwayBulkModal(){
     return `<label class="eway-bulk-row ${errors.length?'bad':''}">
       <input type="checkbox" data-bulk="${inv.id}" ${errors.length?'disabled':'checked'}>
       <span><b>${escapeHtml(inv.invoice_no)}</b> · ${escapeHtml(c?c.name:'—')} · ${inr(inv.grand_total)}
-      ${errors.length?`<br><small>⚠ ${escapeHtml(errors.join('; '))}</small>`:''}</span></label>`;
+      ${errors.length?`<br><small>${escapeHtml(errors.join('; '))}</small>`:''}</span></label>`;
   }).join('');
-  const overlay = openModal('🚚 E-Way Bill — Bulk JSON',
+  const overlay = openModal('E-Way Bill — Bulk JSON',
     `<p style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px;">Sirf ₹50,000+ ke Tax Invoices jinka e-way bill number abhi save nahi hai. Transport details har invoice ke "E-Way" button se bharein, warna defaults (Road, distance auto, unit NOS) lagenge.</p>${rows}`,
     `<button class="btn" data-action="close-modal">Close</button><button class="btn btn-primary" id="ewb_dl">⬇ Download JSON</button>`);
   overlay.querySelectorAll('[data-action="close-modal"]').forEach(b=>b.addEventListener('click', closeModal));
@@ -2858,7 +2891,7 @@ function openEwayBulkModal(){
 function renderInvoicesList(mount, actions){
   actions.innerHTML = `<button class="btn btn-primary" data-nav="invoice-form">＋ New</button>
     <button class="btn" data-action="export-invoices-excel">⬇ Export Excel</button>
-    ${STATE.settings?.gst_registered!==false ? `<button class="btn" data-action="eway-bulk">🚚 E-Way JSON</button>` : ''}`;
+    ${STATE.settings?.gst_registered!==false ? `<button class="btn" data-action="eway-bulk">E-Way JSON</button>` : ''}`;
   const ewBulkBtn = actions.querySelector('[data-action="eway-bulk"]');
   if(ewBulkBtn) ewBulkBtn.addEventListener('click', openEwayBulkModal);
   actions.querySelector('[data-nav]').addEventListener('click', ()=>navigate('invoice-form'));
@@ -3148,7 +3181,7 @@ function renderInvoicesTable(){
   const wrap = document.getElementById('invoicesTableWrap');
   const list = getFilteredInvoicesForList();
   if(list.length===0){
-    wrap.innerHTML = `<div class="card card-pad"><div class="empty-state"><div class="big">🧾</div><h3>No documents found</h3><p>Try adjusting filters, or create a new one.</p></div></div>`;
+    wrap.innerHTML = `<div class="card card-pad"><div class="empty-state"><h3>No documents found</h3><p>Try adjusting filters, or create a new one.</p></div></div>`;
     return;
   }
   wrap.innerHTML = `
@@ -3182,14 +3215,14 @@ function renderInvoicesTable(){
                 <div class="row-menu">
                   <button class="btn btn-sm row-menu-trigger" type="button" aria-label="More actions">Actions <span style="font-size:10px;opacity:.7;">▼</span></button>
                   <div class="row-menu-list">
-                    <button data-action="edit-invoice" data-id="${inv.id}">✎ Edit</button>
-                    <button data-action="print-invoice" data-id="${inv.id}">🖨 Print / PDF</button>
-                    ${ewayEligible(inv) ? `<button data-action="eway-row" data-id="${inv.id}">🚚 E-Way Bill${inv.eway&&inv.eway.ewb_no?' ✓':''}</button>` : ''}
-                    ${einvEligible(inv) ? `<button data-action="einv-row" data-id="${inv.id}">🧾 E-Invoice (IRN)${inv.eway&&inv.eway.irn?' ✓':''}</button>` : ''}
+                    <button data-action="edit-invoice" data-id="${inv.id}">Edit</button>
+                    <button data-action="print-invoice" data-id="${inv.id}">Print / PDF</button>
+                    ${ewayEligible(inv) ? `<button data-action="eway-row" data-id="${inv.id}">E-Way Bill${inv.eway&&inv.eway.ewb_no?' ✓':''}</button>` : ''}
+                    ${einvEligible(inv) ? `<button data-action="einv-row" data-id="${inv.id}">E-Invoice (IRN)${inv.eway&&inv.eway.irn?' ✓':''}</button>` : ''}
                     ${convertBtns.join('')}
-                    ${inv.cancelled ? `<button data-action="restore-invoice" data-id="${inv.id}">↺ Restore</button>` : ''}
+                    ${inv.cancelled ? `<button data-action="restore-invoice" data-id="${inv.id}">Restore</button>` : ''}
                     <div class="row-menu-sep"></div>
-                    <button class="danger" data-action="delete-invoice" data-id="${inv.id}">🗑 Delete</button>
+                    <button class="danger" data-action="delete-invoice" data-id="${inv.id}">Delete</button>
                   </div>
                 </div>
               </div>
@@ -3325,7 +3358,7 @@ function renderLedger(mount, actions){
   if(!lf.clientId && STATE.clients.length) lf.clientId = STATE.clients[0].id;
 
   actions.innerHTML = `<button class="btn" data-action="ledger-export-excel">⬇ Export Excel</button>
-    <button class="btn btn-navy" data-action="ledger-print">🖨 Print / PDF</button>`;
+    <button class="btn btn-navy" data-action="ledger-print">Print / PDF</button>`;
 
   mount.innerHTML = `
     <div class="card card-pad" style="margin-bottom:16px;">
@@ -3393,7 +3426,7 @@ function renderLedgerContent(){
   const showClientCol = lf.clientId==='all';
 
   if(list.length===0){
-    wrap.innerHTML = `<div class="card card-pad"><div class="empty-state"><div class="big">📒</div><h3>No invoices in this range</h3></div></div>`;
+    wrap.innerHTML = `<div class="card card-pad"><div class="empty-state"><h3>No invoices in this range</h3></div></div>`;
     return;
   }
   const t = ledgerTotals(list);
@@ -3649,7 +3682,7 @@ function buildLedgerTransactions(clientId, from, to){
 function renderLedgerBook(mount, actions){
   const f = STATE.ledgerBookFilter;
   actions.innerHTML = `<button class="btn" data-action="ledgerbook-export-excel">⬇ Export Excel</button>
-    <button class="btn btn-navy" data-action="ledgerbook-print">🖨 Print / PDF</button>`;
+    <button class="btn btn-navy" data-action="ledgerbook-print">Print / PDF</button>`;
 
   mount.innerHTML = `
     <div class="card card-pad" style="margin-bottom:16px;">
@@ -3687,7 +3720,7 @@ function renderLedgerBookContent(){
   const c = overall ? null : clientById(f.clientId);
 
   if(rows.length===0 && Math.abs(openingBalance)<0.005){
-    wrap.innerHTML = `<div class="card card-pad"><div class="empty-state"><div class="big">📗</div><h3>No transactions in this range</h3></div></div>`;
+    wrap.innerHTML = `<div class="card card-pad"><div class="empty-state"><h3>No transactions in this range</h3></div></div>`;
     return;
   }
 
@@ -4085,10 +4118,10 @@ function openPdfPreview(id, showSig, theme, html, title){
   ov.id = 'pdfPreviewOverlay';
   ov.innerHTML = `
     <div class="pv-bar">
-      <span class="pv-title">📄 ${escapeHtml(title)}</span>
+      <span class="pv-title">${escapeHtml(title)}</span>
       <select id="pv_theme">${Object.keys(PDF_THEMES).map(k=>`<option value="${k}" ${theme===k?'selected':''}>${PDF_THEMES[k].name}</option>`).join('')}</select>
       <label><input type="checkbox" id="pv_sig" ${showSig?'checked':''}> Signature</label>
-      <button class="btn btn-primary btn-sm" id="pv_print">🖨 Print / Save PDF</button>
+      <button class="btn btn-primary btn-sm" id="pv_print">Print / Save PDF</button>
       <button class="btn btn-sm" id="pv_close">✕ Close</button>
     </div>
     <div class="pv-scroll" id="pv_scroll"><div class="pv-page" id="pv_page">${html}</div></div>`;
@@ -4127,7 +4160,7 @@ function renderClients(mount, actions){
   actions.querySelector('[data-action="new-client"]').addEventListener('click', ()=>openClientEditModal(null));
 
   if(STATE.clients.length===0){
-    mount.innerHTML = `<div class="card card-pad"><div class="empty-state"><div class="big">👥</div><h3>No clients yet</h3><p>Add your first client to start billing.</p></div></div>`;
+    mount.innerHTML = `<div class="card card-pad"><div class="empty-state"><h3>No clients yet</h3><p>Add your first client to start billing.</p></div></div>`;
     return;
   }
 
@@ -4230,7 +4263,7 @@ function renderItems(mount, actions){
   actions.querySelector('[data-action="new-item"]').addEventListener('click', ()=>openItemEditModal(null));
 
   if(STATE.items.length===0){
-    mount.innerHTML = `<div class="card card-pad"><div class="empty-state"><div class="big">◆</div><h3>No products yet</h3><p>Add products or services you commonly bill for.</p></div></div>`;
+    mount.innerHTML = `<div class="card card-pad"><div class="empty-state"><h3>No products yet</h3><p>Add products or services you commonly bill for.</p></div></div>`;
     return;
   }
   mount.innerHTML = `
@@ -4693,7 +4726,10 @@ function importFullBackup(e){
 async function boot(){
   if(!initSupabase()){ renderConfigError(); return; }
   const {data:{session}} = await sb.auth.getSession();
-  if(session) await afterSignIn();
+  if(session && localStorage.getItem('spvl_remember')==='0' && !sessionStorage.getItem('spvl_alive')){
+    await sb.auth.signOut(); await renderLoginScreen(); return;
+  }
+  if(session){ sessionStorage.setItem('spvl_alive','1'); await afterSignIn(); }
   else await renderLoginScreen();
 }
 
