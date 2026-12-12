@@ -1067,7 +1067,7 @@ async function renderLoginScreen(){
     </form>
 `);
   bindEyeToggles();
-  document.getElementById('lgForgot').onclick = ()=>{ document.getElementById('gateErr').textContent = 'Apne Seller / Company admin se password reset karwayein.'; };
+  document.getElementById('lgForgot').onclick = ()=>{ document.getElementById('gateErr').textContent = 'Please ask your Seller or Company admin to reset your password.'; };
   document.getElementById('loginForm').addEventListener('submit', async e=>{
     e.preventDefault();
     const err = document.getElementById('gateErr'), btn = document.getElementById('lgBtn');
@@ -1079,7 +1079,7 @@ async function renderLoginScreen(){
       email: document.getElementById('lgEmail').value.trim(),
       password: document.getElementById('lgPass').value,
     });
-    if(error){ err.textContent = error.message==='Invalid login credentials' ? 'Email ya password galat hai.' : error.message; btn.disabled=false; btn.innerHTML='Sign in <span aria-hidden="true">→</span>'; return; }
+    if(error){ err.textContent = error.message==='Invalid login credentials' ? 'Incorrect email or password.' : error.message; btn.disabled=false; btn.innerHTML='Sign in <span aria-hidden="true">→</span>'; return; }
     await afterSignIn();
   });
 }
@@ -1109,7 +1109,7 @@ function renderCreatorSetupScreen(){
     });
     if(error){ err.textContent = error.message; btn.disabled=false; return; }
     if(!data.session){
-      err.textContent = 'Account bana, par email confirm karna baaki hai. Supabase → Authentication → Providers → Email me "Confirm email" OFF karke dobara try karein.';
+      err.textContent = 'Account created, but email confirmation is pending. In Supabase, go to Authentication → Providers → Email, turn OFF "Confirm email", and try again.';
       btn.disabled=false; return;
     }
     const r = await sb.rpc('bootstrap_creator',{p_full_name:full_name});
@@ -1132,13 +1132,13 @@ async function afterSignIn(){
   document.getElementById('root').innerHTML = '<div class="boot-loading"><div class="boot-spinner"></div></div>';
   const me = await fetchMyProfile();
   if(!me){ renderLoginScreen(); return; }
-  if(!me.role){ renderNoAccessScreen('Aapka login ban gaya hai, par abhi tak koi role assign nahi hua. Apne Seller ya Company admin se baat karein.'); return; }
-  if(me.active===false){ renderNoAccessScreen('Ye account band (disabled) kar diya gaya hai. Apne admin se baat karein.'); return; }
+  if(!me.role){ renderNoAccessScreen('Your login exists, but no role has been assigned yet. Please contact your Seller or Company admin.'); return; }
+  if(me.active===false){ renderNoAccessScreen('This account has been disabled. Please contact your admin.'); return; }
   STATE.unlocked = true;
   if(me.company_id) STATE.currentCompanyId = me.company_id;
   await Promise.all([fetchAll(), fetchBranding()]);
   if(!canPage(STATE.view)) STATE.view = firstAllowedView();
-  if(!STATE.view){ renderNoAccessScreen('Aapko abhi kisi bhi page ka access nahi diya gaya hai. Apne admin se access maangein.'); return; }
+  if(!STATE.view){ renderNoAccessScreen('You do not have access to any page yet. Please ask your admin for access.'); return; }
   if(!REALTIME_ON){ subscribeRealtime(); REALTIME_ON = true; }
   renderApp();
 }
@@ -1339,7 +1339,7 @@ function openCompanySwitcher(){
 function openAddCompanyModal(){ openMemberModal({mode:'add', role:'company'}); }
 
 function navigate(view, opts){
-  if(view==='invoice-form' && !canPage('invoice-form')){ toast('Aapko is page ka access nahi hai','error'); return; }
+  if(view==='invoice-form' && !canPage('invoice-form')){ toast('You do not have access to this page','error'); return; }
   if(!canPage(view)){ view = firstAllowedView(); if(!view) return; }
   STATE.view = view;
   if(view==='invoice-form' && (!opts || !opts.keepEditing)) STATE.editingInvoiceId = null;
@@ -1351,7 +1351,7 @@ function navigate(view, opts){
 function renderView(){
   if(!canPage(STATE.view)){
     const v = firstAllowedView();
-    if(!v){ renderNoAccessScreen('Aapko abhi kisi bhi page ka access nahi diya gaya hai.'); return; }
+    if(!v){ renderNoAccessScreen('You do not have access to any page yet.'); return; }
     STATE.view = v;
   }
   const titles = {
@@ -1431,7 +1431,7 @@ async function renderTeam(mount, actions){
     </div>
     ${['creator','seller'].includes(myRole()) ? `
     <div class="card card-pad" style="margin-bottom:18px;">
-      <div class="section-title">Your Branding <span class="st-sub">Aapka logo aur naam aapki saari companies aur users ko dikhega</span></div>
+      <div class="section-title">Your Branding <span class="st-sub">Your logo and name are shown to all your companies and users</span></div>
       <div style="display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;">
         <div>
           <label>Logo</label>
@@ -1447,7 +1447,7 @@ async function renderTeam(mount, actions){
         <button class="btn btn-primary" id="brSave">Save Branding</button>
       </div>
     </div>` : ''}
-    ${myRole()!=='creator' ? `<div class="dash-note">Aap sirf wahi pages aage de sakte ho jo aapke paas hain: ${myPg.map(p=>PAGES.find(x=>x.id===p).label).join(', ')||'none'}.</div>` : ''}
+    ${myRole()!=='creator' ? `<div class="dash-note">You can only grant pages that you have access to: ${myPg.map(p=>PAGES.find(x=>x.id===p).label).join(', ')||'none'}.</div>` : ''}
     ${ordered.length===0 ? `
       <div class="card"><div class="empty-state"><h3>No one added yet</h3>
         ${kids.length?`Start by adding a ${ROLE_LABEL[kids[0]].toLowerCase()}.<br><button class="btn btn-primary" style="margin-top:14px;" data-add-role="${kids[0]}">＋ Add ${ROLE_LABEL[kids[0]]}</button>`:''}
@@ -1484,14 +1484,14 @@ async function renderTeam(mount, actions){
         </tbody>
       </table>
     </div>`}
-    <div class="hint" style="margin-top:14px;">Page access hamesha upar wale se kam ya barabar hoti hai. Kisi Seller ka page hatane par uski Companies aur Users se bhi wo page apne aap hat jata hai. Disable karne par niche ke saare logins bhi band ho jaate hain.</div>
+    <div class="hint" style="margin-top:14px;">Page access can never exceed the access of the account above. Removing a page from a Seller also removes it from their Companies and Users. Disabling an account also disables every login under it.</div>
   `;
   mount.querySelectorAll('[data-add-role]').forEach(b=>b.addEventListener('click', ()=>openMemberModal({mode:'add', role:b.dataset.addRole})));
   let brLogo = STATE.brand?.brand_logo || '';
   const saveBranding = async (logo)=>{
     const name = document.getElementById('brName').value.trim();
     const {error} = await sb.rpc('update_my_branding',{p_name:name, p_logo:logo||''});
-    if(error){ toast(/function|schema cache/i.test(error.message) ? 'Pehle Supabase me migration_002_branding.sql run kijiye' : 'Failed: '+error.message,'error'); return; }
+    if(error){ toast(/function|schema cache/i.test(error.message) ? 'Please run migration_002_branding.sql in Supabase first' : 'Failed: '+error.message,'error'); return; }
     await fetchBranding(); toast('Branding saved','success'); renderApp();
   };
   const brFile = document.getElementById('brLogoFile');
@@ -1527,7 +1527,7 @@ async function renderTeam(mount, actions){
 }
 
 function pageCheckboxes(allowed, selected){
-  if(!allowed.length) return '<div class="hint">Aapke paas aage dene ke liye koi page nahi hai.</div>';
+  if(!allowed.length) return '<div class="hint">You have no pages available to grant.</div>';
   return `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
       <label style="margin:0;">Page access</label>
@@ -1580,7 +1580,7 @@ async function openMemberModal(opts){
         <div class="field"><label>GSTIN</label><input id="mm_gstin" type="text"></div>
       </div>
       <div class="eway-sec">Company login (optional)</div>
-      <div class="hint" style="margin:-2px 0 10px;">Khaali chhodoge to sirf company banegi, login nahi. Login baad me bhi bana sakte ho.</div>`;
+      <div class="hint" style="margin:-2px 0 10px;">Leave blank to create only the company without a login. You can add a login later.</div>`;
   } else if(role==='user' && myRole()!=='company'){
     extra = `<div class="field"><label>Company *</label><select id="mm_company">
       ${STATE.companies.map(c=>`<option value="${c.id}" ${c.id===STATE.currentCompanyId?'selected':''}>${escapeHtml(c.business_name||'Untitled')}</option>`).join('')}</select></div>`;
@@ -1607,7 +1607,7 @@ async function openMemberModal(opts){
       <div class="field"><label>Name ${loginRequired?'*':''}</label><input id="mm_name" type="text"></div>
       <div class="field"><label>Email ${loginRequired?'*':''}</label><input id="mm_email" type="email" autocomplete="off"></div>
     </div>
-    <div class="field"><label>Password ${loginRequired?'*':''} (min 6)</label><input id="mm_pass" type="text" autocomplete="new-password" placeholder="Ye password unhe share karna hoga"></div>
+    <div class="field"><label>Password ${loginRequired?'*':''} (min 6)</label><input id="mm_pass" type="text" autocomplete="new-password" placeholder="Share this password with them"></div>
     <div id="mm_pages"></div>
   `, `<button class="btn" data-action="close-modal">Cancel</button><button class="btn btn-primary" id="mmSave">Create ${ROLE_LABEL[role]}</button>`);
   const drawPages = ()=>{ overlay.querySelector('#mm_pages').innerHTML = pageCheckboxes(capFor(), capFor()); bindPageCheckboxes(overlay); };
@@ -1634,7 +1634,7 @@ async function openMemberModal(opts){
         const biz = document.getElementById('mm_biz').value.trim();
         if(!biz) return fail('Company name is required');
         const sellerId = myRole()==='creator' ? (document.getElementById('mm_seller').value||null) : me.id;
-        if(myRole()==='creator' && !sellerId) return fail('Pehle ek Seller add karein');
+        if(myRole()==='creator' && !sellerId) return fail('Please add a Seller first');
         companyId = uid();
         const {error} = await sb.from('business_settings').insert({
           id: companyId, seller_id: sellerId,
@@ -2610,7 +2610,7 @@ function openRecordPaymentModal(){
 async function saveInvoice(){
   if(!DRAFT.client_id){ toast('Please select a client','error'); return; }
   if(!DRAFT.invoice_no.trim()){ toast(`${DOC_TYPES[DRAFT.doc_type].label} number is required`,'error'); return; }
-  if(DRAFT.line_items.every(li=>!li.description.trim())){ toast('Kam se kam ek product/service select kijiye','error'); return; }
+  if(DRAFT.line_items.every(li=>!li.description.trim())){ toast('Please select at least one product or service','error'); return; }
 
   const t = computeDraftTotals(DRAFT);
   const isProposal = DRAFT.doc_type==='proposal';
@@ -2705,9 +2705,9 @@ function buildEwayBill(inv){
   const fromPin = ewayPin(ew.from_pincode) || ewayPin(s.pincode) || ewayPin((s.address_line1||'')+' '+(s.address_line2||''));
   const fromState = ewayStateCode(fromGstin, '');
   const fromPlace = (ew.from_place || s.city || (s.address_line2||'').split(',')[0] || '').trim();
-  if(!/^\d{2}[A-Z0-9]{13}$/.test(fromGstin)) errors.push('Aapki (supplier) GSTIN missing/galat hai — Settings me daaliye');
-  if(!fromPin) errors.push('Supplier ka PIN code missing — Settings → Business Profile me Pincode daaliye (ya neeche "From Pincode" me)');
-  if(!fromPlace) errors.push('Supplier ka place/city missing — Settings me City daaliye (ya neeche "From Place" me)');
+  if(!/^\d{2}[A-Z0-9]{13}$/.test(fromGstin)) errors.push('Your (supplier) GSTIN is missing or invalid. Add it in Settings.');
+  if(!fromPin) errors.push('Supplier PIN code is missing. Add it in Settings → Business Profile (or in "From Pincode" below).');
+  if(!fromPlace) errors.push('Supplier place/city is missing. Add the City in Settings (or in "From Place" below).');
 
   // Recipient (To) + optional ship-to
   const toGstin = String(c.gstin||'').trim().toUpperCase() || 'URP';
@@ -2718,20 +2718,20 @@ function buildEwayBill(inv){
   const actToState = shipDiffers ? (ewayStateCode(null, ship.state) || toState) : toState;
   const toPlace = ((shipDiffers ? ship.city : c.city)||'').trim();
   const toAddr = ((shipDiffers ? ship.address : c.address)||'').trim();
-  if(!c.id) errors.push('Client select nahi hai');
-  if(toGstin!=='URP' && !/^\d{2}[A-Z0-9]{13}$/.test(toGstin)) errors.push('Client ki GSTIN galat format me hai');
-  if(!toPin) errors.push('Delivery/Client ka PIN code missing (6 digit)');
-  if(!toState) errors.push('Client ka state samajh nahi aaya — client me State/GSTIN check kijiye');
-  if(!toPlace) errors.push('Client/ship-to ka City (place) missing');
-  if(shipDiffers && !ewayStateCode(null, ship.state)) warnings.push('Ship-to ka state pehchana nahi gaya, client ka state use hua');
+  if(!c.id) errors.push('No client selected');
+  if(toGstin!=='URP' && !/^\d{2}[A-Z0-9]{13}$/.test(toGstin)) errors.push('Client GSTIN format is invalid');
+  if(!toPin) errors.push('Delivery/client PIN code is missing (6 digits)');
+  if(!toState) errors.push('Client state could not be identified. Check the client State/GSTIN.');
+  if(!toPlace) errors.push('Client/ship-to City (place) is missing');
+  if(shipDiffers && !ewayStateCode(null, ship.state)) warnings.push('Ship-to state not recognised; client state was used');
 
   // Items
-  if(!lis.length) errors.push('Koi product nahi hai');
+  if(!lis.length) errors.push('No products added');
   const items = lis.map(li=>{
     const taxable = r2((Number(li.qty)||0)*(Number(li.rate)||0));
     const g = Number(li.gstPercent)||0;
     const hsnDigits = String(li.hsn||'').replace(/\D/g,'');
-    if(![4,6,8].includes(hsnDigits.length)) errors.push(`HSN galat/missing: "${(li.description||'').slice(0,30)}" (4, 6 ya 8 digit chahiye)`);
+    if(![4,6,8].includes(hsnDigits.length)) errors.push(`HSN missing or invalid: "${(li.description||'').slice(0,30)}" (must be 4, 6 or 8 digits)`);
     return {
       productName:(li.description||'').slice(0,100), productDesc:(li.description||'').slice(0,100),
       hsnCode: hsnDigits?Number(hsnDigits):0, quantity:Number(li.qty)||0,
@@ -2759,11 +2759,11 @@ function buildEwayBill(inv){
     itemList: items
   };
   if(Math.abs(Number(inv.round_off)||0) > 0.001) bill.otherValue = r2(inv.round_off);
-  if(bill.transDocNo && !bill.transDocDate) warnings.push('Transport doc date bhi daaliye');
-  if(!bill.vehicleNo && !bill.transporterId) warnings.push('Vehicle no. / Transporter ID nahi diya — sirf Part A banega, Part B (vehicle) portal par baad me bharna hoga');
-  if(!Number(ew.distance)) warnings.push('Distance 0 hai — portal PIN codes se khud nikal lega');
-  if(bill.vehicleNo && !/^[A-Z]{2}\d{1,2}[A-Z]{0,3}\d{4}$/.test(bill.vehicleNo) && !/^TM\d{6}[A-Z]?$/.test(bill.vehicleNo)) warnings.push('Vehicle number ka format check kijiye (jaise MH12AB1234)');
-  if(Number(inv.grand_total) < EWAY_THRESHOLD) warnings.push('Invoice ₹50,000 se kam hai — e-way bill optional hai');
+  if(bill.transDocNo && !bill.transDocDate) warnings.push('Please also enter the transport document date');
+  if(!bill.vehicleNo && !bill.transporterId) warnings.push('No vehicle number or transporter ID given. Only Part A will be generated; fill Part B (vehicle) on the portal later.');
+  if(!Number(ew.distance)) warnings.push('Distance is 0. The portal will calculate it from the PIN codes.');
+  if(bill.vehicleNo && !/^[A-Z]{2}\d{1,2}[A-Z]{0,3}\d{4}$/.test(bill.vehicleNo) && !/^TM\d{6}[A-Z]?$/.test(bill.vehicleNo)) warnings.push('Check the vehicle number format (e.g. MH12AB1234)');
+  if(Number(inv.grand_total) < EWAY_THRESHOLD) warnings.push('Invoice is below ₹50,000. E-way bill is optional.');
   return {bill, errors:[...new Set(errors)], warnings};
 }
 
@@ -2777,13 +2777,13 @@ function ewayDownload(bills, filename){
 
 function openEwayModal(id){
   const inv = STATE.invoices.find(i=>i.id===id);
-  if(!inv){ toast('Pehle document save kijiye','error'); return; }
+  if(!inv){ toast('Please save the document first','error'); return; }
   const ew = ewayDefaults(inv);
   const s = STATE.settings||{};
   const lis = inv.line_items||[];
   const over = Number(inv.grand_total) >= EWAY_THRESHOLD;
   const body = `
-    <div class="eway-banner ${over?'warn':'ok'}">${over?'Invoice value ₹50,000 se zyada hai — e-way bill zaroori hai.':'Invoice ₹50,000 se kam hai — e-way bill optional hai.'}</div>
+    <div class="eway-banner ${over?'warn':'ok'}">${over?'Invoice value is above ₹50,000. An e-way bill is required.':'Invoice is below ₹50,000. E-way bill is optional.'}</div>
     <datalist id="ew_units">${EWAY_UNITS.map(u=>`<option value="${u}">`).join('')}</datalist>
     <div class="eway-sec">Supplier (From)</div>
     <div class="field-row">
@@ -2810,7 +2810,7 @@ function openEwayModal(id){
     <div class="field"><label>Supply Sub-type</label><select id="ew_sub"><option value="1">Supply</option><option value="4">Job Work</option><option value="5">For Own Use</option><option value="8">Others</option></select></div>
     <div class="eway-sec">Product units (UQC)</div>
     <div class="eway-units">${lis.map(li=>`<div class="eway-unit-row"><span>${escapeHtml((li.description||'').slice(0,40))}</span><input type="text" list="ew_units" data-unit-for="${li.id}" value="${escapeHtml((ew.units&&ew.units[li.id])||'NOS')}" style="width:80px;text-transform:uppercase;"></div>`).join('')}</div>
-    <div class="eway-sec">Portal se milne ke baad bharein</div>
+    <div class="eway-sec">Fill after generating on the portal</div>
     <div class="field-row">
       <div class="field"><label>E-Way Bill No.</label><input id="ew_no" type="text" inputmode="numeric" value="${escapeHtml(ew.ewb_no)}" placeholder="12 digit"></div>
       <div class="field"><label>E-Way Bill Date</label><input id="ew_date" type="date" value="${escapeHtml(ew.ewb_date)}"></div>
@@ -2842,7 +2842,7 @@ function openEwayModal(id){
   const save = async ()=>{
     const eway = collect();
     const {error} = await sb.from('invoices').update({eway}).eq('id', id);
-    if(error){ toast('E-way save failed: '+error.message+' (SQL schema run kiya?)','error'); return false; }
+    if(error){ toast('E-way save failed: '+error.message+' (has the SQL schema been run?)','error'); return false; }
     inv.eway = eway;
     return true;
   };
@@ -2853,17 +2853,17 @@ function openEwayModal(id){
     if(!(await save())) return;
     const {bill, errors, warnings} = buildEwayBill(inv);
     const box = overlay.querySelector('#ew_msgs');
-    box.innerHTML = (errors.length?`<div class="eway-banner err"><b>Ye theek karna padega:</b><ul>${errors.map(e=>`<li>${escapeHtml(e)}</li>`).join('')}</ul></div>`:'')
+    box.innerHTML = (errors.length?`<div class="eway-banner err"><b>Please fix the following:</b><ul>${errors.map(e=>`<li>${escapeHtml(e)}</li>`).join('')}</ul></div>`:'')
       + (warnings.length?`<div class="eway-banner warn"><b>Dhyan dein:</b><ul>${warnings.map(e=>`<li>${escapeHtml(e)}</li>`).join('')}</ul></div>`:'');
     if(errors.length){ box.scrollIntoView({behavior:'smooth',block:'nearest'}); return; }
     ewayDownload([bill], `EWB_${String(inv.invoice_no).replace(/[\\/:*?"<>|]/g,'-')}.json`);
-    toast('JSON download ho gayi — ewaybillgst.gov.in → Generate Bulk me upload kijiye');
+    toast('JSON downloaded. Upload it at ewaybillgst.gov.in → Generate Bulk.');
   });
 }
 
 function openEwayBulkModal(){
   const list = getFilteredInvoicesForList().filter(inv=>ewayEligible(inv) && Number(inv.grand_total)>=EWAY_THRESHOLD && !(inv.eway&&inv.eway.ewb_no));
-  if(!list.length){ toast('Filtered list me ₹50,000+ ka koi invoice nahi jiska e-way bill baaki ho','error'); return; }
+  if(!list.length){ toast('No invoices of ₹50,000+ without an e-way bill in the filtered list','error'); return; }
   const rows = list.map(inv=>{
     const {errors} = buildEwayBill(inv);
     const c = clientById(inv.client_id);
@@ -2873,15 +2873,15 @@ function openEwayBulkModal(){
       ${errors.length?`<br><small>${escapeHtml(errors.join('; '))}</small>`:''}</span></label>`;
   }).join('');
   const overlay = openModal('E-Way Bill — Bulk JSON',
-    `<p style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px;">Sirf ₹50,000+ ke Tax Invoices jinka e-way bill number abhi save nahi hai. Transport details har invoice ke "E-Way" button se bharein, warna defaults (Road, distance auto, unit NOS) lagenge.</p>${rows}`,
+    `<p style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px;">Only Tax Invoices of ₹50,000+ without a saved e-way bill number are listed. Enter transport details from each invoice's "E-Way Bill" option, otherwise defaults (Road, auto distance, unit NOS) are used.</p>${rows}`,
     `<button class="btn" data-action="close-modal">Close</button><button class="btn btn-primary" id="ewb_dl">⬇ Download JSON</button>`);
   overlay.querySelectorAll('[data-action="close-modal"]').forEach(b=>b.addEventListener('click', closeModal));
   overlay.querySelector('#ewb_dl').addEventListener('click', ()=>{
     const ids = [...overlay.querySelectorAll('[data-bulk]:checked')].map(i=>i.dataset.bulk);
-    if(!ids.length){ toast('Koi invoice select nahi kiya','error'); return; }
+    if(!ids.length){ toast('No invoice selected','error'); return; }
     const bills = ids.map(i=>buildEwayBill(STATE.invoices.find(x=>x.id===i)).bill);
     ewayDownload(bills, `EWB_bulk_${todayISO()}.json`);
-    toast(`${bills.length} e-way bill ki JSON download ho gayi`);
+    toast(`JSON downloaded for ${bills.length} e-way bill${bills.length===1?'':'s'}`);
   });
 }
 
@@ -3023,27 +3023,27 @@ function buildEInvoice(inv){
   const bSt = ewayStateCode(bGstin, c.state);
   const sPin = ewayPin(s.pincode) || ewayPin((s.address_line1||'')+' '+(s.address_line2||''));
   const bPin = ewayPin(c.pincode) || ewayPin(c.address);
-  if(!/^\d{2}[A-Z0-9]{13}$/.test(sGstin)) errors.push('Aapki (seller) GSTIN missing/galat hai — Settings me daaliye');
-  if(!c.id) errors.push('Client select nahi hai');
-  if(!/^\d{2}[A-Z0-9]{13}$/.test(bGstin)) errors.push('Client ki GSTIN nahi hai — e-invoice sirf B2B (GST registered buyer) ke liye banta hai');
-  if(!sPin) errors.push('Seller ka PIN code missing — Settings → Business Profile me Pincode daaliye');
-  if(!bPin) errors.push('Client ka PIN code missing (6 digit)');
+  if(!/^\d{2}[A-Z0-9]{13}$/.test(sGstin)) errors.push('Your (seller) GSTIN is missing or invalid. Add it in Settings.');
+  if(!c.id) errors.push('No client selected');
+  if(!/^\d{2}[A-Z0-9]{13}$/.test(bGstin)) errors.push('Client has no GSTIN. E-invoices are only for B2B (GST-registered buyers).');
+  if(!sPin) errors.push('Seller PIN code is missing. Add it in Settings → Business Profile.');
+  if(!bPin) errors.push('Client PIN code is missing (6 digits)');
   const sLoc = (s.city || (s.address_line2||'').split(',')[0] || '').trim();
   const bLoc = (c.city||'').trim();
-  if(!sLoc) errors.push('Seller ki City missing — Settings me City daaliye');
-  if(!bLoc) errors.push('Client ki City missing');
+  if(!sLoc) errors.push('Seller City is missing. Add it in Settings.');
+  if(!bLoc) errors.push('Client City is missing');
   const sAddr = (s.address_line1||'').trim(), bAddr = (c.address||'').trim();
-  if(sAddr.length<3) errors.push('Seller ka address (Address line 1) missing');
-  if(bAddr.length<3) errors.push('Client ka address missing');
-  if(inter && sSt && bSt && sSt===bSt) warnings.push('Supply type Inter-state hai par seller aur buyer ka state same hai — check kijiye');
-  if(!inter && sSt && bSt && sSt!==bSt) warnings.push('Supply type Intra-state hai par buyer dusre state ka hai — IGST lagna chahiye, check kijiye');
+  if(sAddr.length<3) errors.push('Seller address (Address line 1) is missing');
+  if(bAddr.length<3) errors.push('Client address is missing');
+  if(inter && sSt && bSt && sSt===bSt) warnings.push('Supply type is Inter-state but seller and buyer are in the same state. Please check.');
+  if(!inter && sSt && bSt && sSt!==bSt) warnings.push('Supply type is Intra-state but the buyer is in another state. IGST should apply. Please check.');
 
   const lis = (inv.line_items||[]).filter(li=>String(li.description||'').trim());
-  if(!lis.length) errors.push('Koi product nahi hai');
+  if(!lis.length) errors.push('No products added');
   let ass=0, cg=0, sg=0, ig=0;
   const items = lis.map((li,i)=>{
     const hsn = String(li.hsn||'').replace(/\D/g,'');
-    if(![4,6,8].includes(hsn.length)) errors.push(`HSN galat/missing: "${(li.description||'').slice(0,30)}" (4, 6 ya 8 digit chahiye)`);
+    if(![4,6,8].includes(hsn.length)) errors.push(`HSN missing or invalid: "${(li.description||'').slice(0,30)}" (must be 4, 6 or 8 digits)`);
     const qty = Number(li.qty)||0, rate = Number(li.rate)||0, g = Number(li.gstPercent)||0;
     const tot = r2(qty*rate);
     const igst = inter ? r2(tot*g/100) : 0;
@@ -3059,7 +3059,7 @@ function buildEInvoice(inv){
   });
   const rnd = r2(inv.round_off);
   const totInv = r2(ass+cg+sg+ig+rnd);
-  if(Math.abs(totInv - r2(inv.grand_total)) > 1) warnings.push('Products ka total invoice total se match nahi kar raha — invoice ek baar Edit karke Save kijiye');
+  if(Math.abs(totInv - r2(inv.grand_total)) > 1) warnings.push('Product total does not match the invoice total. Open the invoice, then Edit and Save it once.');
   const ship = inv.ship_to||{};
   const shipDiffers = inv.ship_same_as_bill===false && (ship.address||ship.pincode);
   const doc = {
@@ -3077,10 +3077,10 @@ function buildEInvoice(inv){
   };
   if(shipDiffers){
     const shPin = ewayPin(ship.pincode), shSt = ewayStateCode(null, ship.state) || bSt;
-    if(!shPin) warnings.push('Ship-to ka PIN missing — ship details JSON me nahi jayengi');
+    if(!shPin) warnings.push('Ship-to PIN is missing. Ship details will not be included in the JSON.');
     else doc.ShipDtls = {LglNm:(c.name||'').slice(0,100), Addr1:String(ship.address||'').slice(0,100), Loc:String(ship.city||bLoc).slice(0,50), Pin:shPin, Stcd:pad2(shSt)};
   }
-  if(String(inv.invoice_no||'').length>16) warnings.push('Invoice number 16 characters se lamba hai — portal sirf 16 tak leta hai');
+  if(String(inv.invoice_no||'').length>16) warnings.push('Invoice number is longer than 16 characters. The portal accepts up to 16.');
   return {doc, errors:[...new Set(errors)], warnings};
 }
 function einvDownload(docs, filename){
@@ -3096,8 +3096,8 @@ function openEInvoiceModal(id){
   const ew = ewayDefaults(inv);
   const v = doc.ValDtls;
   const body = `
-    ${errors.length ? `<div class="eway-banner err"><b>Ye theek kijiye, tabhi JSON banega:</b><ul>${errors.map(e=>`<li>${escapeHtml(e)}</li>`).join('')}</ul></div>`
-      : `<div class="eway-banner ok">✓ Sab details theek hain. JSON download karke IRP portal (einvoice1.gst.gov.in → e-Invoice → Bulk Upload) par upload kijiye.</div>`}
+    ${errors.length ? `<div class="eway-banner err"><b>Fix the following to generate the JSON:</b><ul>${errors.map(e=>`<li>${escapeHtml(e)}</li>`).join('')}</ul></div>`
+      : `<div class="eway-banner ok">✓ All details are valid. Download the JSON and upload it on the IRP portal (einvoice1.gst.gov.in → e-Invoice → Bulk Upload).</div>`}
     ${warnings.length ? `<div class="eway-banner warn"><ul style="margin:0 0 0 18px;">${warnings.map(e=>`<li>${escapeHtml(e)}</li>`).join('')}</ul></div>` : ''}
     <div class="eway-sec">Summary</div>
     <div class="eway-unit-row"><span>Invoice</span><b>${escapeHtml(doc.DocDtls.No)} · ${escapeHtml(doc.DocDtls.Dt)}</b></div>
@@ -3105,7 +3105,7 @@ function openEInvoiceModal(id){
     <div class="eway-unit-row"><span>Taxable</span><b>${inr(v.AssVal)}</b></div>
     <div class="eway-unit-row"><span>${inv.supply_type==='inter'?'IGST':'CGST + SGST'}</span><b>${inr(v.IgstVal+v.CgstVal+v.SgstVal)}</b></div>
     <div class="eway-unit-row"><span>Total</span><b>${inr(v.TotInvVal)}</b></div>
-    <div class="eway-sec">IRN details (portal se milne ke baad)</div>
+    <div class="eway-sec">IRN details (after generating on the portal)</div>
     <div class="field"><label>IRN</label><input id="ei_irn" type="text" value="${escapeHtml(ew.irn||'')}" placeholder="64 character IRN"></div>
     <div class="field-row">
       <div class="field"><label>Ack No.</label><input id="ei_ack" type="text" value="${escapeHtml(ew.ack_no||'')}"></div>
