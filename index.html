@@ -710,6 +710,65 @@ tbody tr:last-child td{border-bottom:none;}
 .ph-sig-img{max-height:168px;max-width:595px;object-fit:contain;display:block;margin-left:auto;}
 .ph-sig-title{font-size:9.5px;font-weight:400;border-top:1.5px solid var(--ph-border);display:inline-block;padding-top:4px;margin-top:4px;color:#1a2430;}
 .ph-strong{font-weight:700 !important;font-size:10.5px !important;}
+
+/* ============================================================
+   v5 POLISH LAYER — modern look (overrides above)
+   ============================================================ */
+:root{--bg:#F3F5FA;--line:#E4E7EF;--line-2:#EDF0F5;--radius:18px;--radius-sm:12px;
+  --shadow:0 1px 2px rgba(0,7,45,.04),0 4px 14px -6px rgba(0,7,45,.08);
+  --shadow-md:0 2px 4px rgba(0,7,45,.04),0 16px 34px -14px rgba(0,7,45,.22);}
+body{background:radial-gradient(1200px 520px at 85% -10%,rgba(10,36,114,.09),transparent 60%),radial-gradient(900px 480px at -10% 110%,rgba(91,140,255,.08),transparent 60%),var(--bg);background-attachment:fixed;}
+.topbar{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;}
+.topbar.scrolled{background:rgba(243,245,250,.85);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);}
+.topbar h1{font-size:28px;letter-spacing:-.025em;}
+.topbar .meta{font-size:13px;}
+
+/* cards */
+.card,.kpi,.table-wrap{border-color:rgba(0,7,45,.07);border-radius:var(--radius);}
+.card{transition:box-shadow .2s var(--ease);}
+.card:hover{box-shadow:var(--shadow-md);}
+.kpi{padding:20px 20px 18px;}
+.kpi:hover{transform:translateY(-3px);}
+.kpi::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#0A2472,#5B8CFF);opacity:0;transition:opacity .2s;}
+.kpi:hover::after{opacity:1;}
+.kpi .value{font-size:28px;}
+.kpi .kpi-ic{width:40px;height:40px;border-radius:12px;}
+.kpi .kpi-ic svg{width:20px;height:20px;}
+.grid-4>.kpi:first-child{background:linear-gradient(135deg,#0A2472 0%,#00072D 70%);border-color:transparent;box-shadow:0 18px 40px -18px rgba(0,7,45,.7);}
+.grid-4>.kpi:first-child::before{content:"";position:absolute;right:-40px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(91,140,255,.45),transparent 70%);}
+.grid-4>.kpi:first-child .label,.grid-4>.kpi:first-child .sub{color:rgba(220,229,255,.75);}
+.grid-4>.kpi:first-child .value{color:#fff;}
+.grid-4>.kpi:first-child .kpi-ic{background:rgba(255,255,255,.12);color:#fff;}
+.grid-4>.kpi:first-child::after{display:none;}
+
+/* buttons */
+.btn{border-radius:11px;font-weight:600;transition:all .16s var(--ease);}
+.btn-primary,.btn-navy{background:linear-gradient(180deg,#0E2A7A,#00072D);border-color:#00072D;box-shadow:0 8px 20px -10px rgba(0,7,45,.8),inset 0 1px 0 rgba(255,255,255,.14);}
+.btn-primary:hover,.btn-navy:hover{background:linear-gradient(180deg,#1B3A9A,#051650);transform:translateY(-1px);box-shadow:0 12px 24px -10px rgba(0,7,45,.8),inset 0 1px 0 rgba(255,255,255,.14);}
+
+/* tables */
+thead th{background:#F6F8FC;color:#6B7A90;font-size:10.5px;letter-spacing:.09em;padding:12px 14px;}
+tbody td{padding:13px 14px;}
+tbody tr:hover{background:#F4F7FF;}
+.badge{padding:4px 10px 4px 9px;font-size:11px;}
+
+/* inputs */
+input[type=text],input[type=number],input[type=date],input[type=email],input[type=tel],input[type=password],input[type=search],select,textarea{border-radius:11px;border-color:#DDE2EB;background:#fff;}
+input:focus,select:focus,textarea:focus{border-color:#0A2472;box-shadow:0 0 0 4px rgba(10,36,114,.12);}
+
+@media(max-width:768px){.kpi .value{font-size:20px;}.kpi{padding:16px 14px 14px;}.topbar h1{font-size:24px;}}
+/* desktop sidebar: navy */
+@media(min-width:769px){
+  .dock{background:linear-gradient(180deg,#0A1A5C 0%,#00072D 55%);border-right:none;box-shadow:4px 0 24px -12px rgba(0,7,45,.5);}
+  .dock:hover,.dock:focus-within{box-shadow:16px 0 48px -16px rgba(0,7,45,.6);}
+  .dock-item{color:rgba(214,224,255,.72);}
+  .dock-item:hover{background:rgba(255,255,255,.08);color:#fff;}
+  .dock-item.active{background:linear-gradient(90deg,rgba(91,140,255,.35),rgba(91,140,255,.12));color:#fff;box-shadow:inset 0 0 0 1px rgba(143,176,255,.25);}
+  .dock-item.active::before{background:#8FB0FF;box-shadow:0 0 12px #5B8CFF;}
+  .dock-sep{background:rgba(255,255,255,.1);}
+  .ab-company,.ab-signout{border-radius:12px;border-color:rgba(0,7,45,.08);}
+  .ab-user .avatar{background:linear-gradient(135deg,#0A2472,#00072D);color:#fff;}
+}
 </style>
 </head>
 <body>
