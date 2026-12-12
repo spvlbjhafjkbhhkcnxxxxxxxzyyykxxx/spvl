@@ -6,7 +6,7 @@
 <title>SPVL Bills — Billing &amp; Ledger</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#0E7A6B">
+<meta name="theme-color" content="#1E3A8A">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
@@ -15,12 +15,12 @@
    Variable names kept from v1 so inline styles keep working.
    ============================================================ */
 :root{
-  --navy:#0F1E2E;          /* ink / headings */
-  --navy-2:#1C3347;
-  --blue:#0E7A6B;          /* primary (teal-green) */
-  --blue-2:#13A08C;
-  --blue-light:#E7F5F2;
-  --primary-ink:#0A5C51;
+  --navy:#0B1B3F;          /* ink / headings */
+  --navy-2:#16295A;
+  --blue:#1E3A8A;          /* primary (teal-green) */
+  --blue-2:#2F5BD3;
+  --blue-light:#EAF0FC;
+  --primary-ink:#152C6E;
   --bg:#F5F6F8;
   --card:#FFFFFF;
   --line:#E6E8EC;
@@ -57,7 +57,7 @@ h1,h2,h3,h4{font-family:var(--font-head);margin:0;color:var(--navy);letter-spaci
 a{color:var(--blue);}
 button{font-family:var(--font-body);cursor:pointer;}
 input,select,textarea{font-family:var(--font-body);}
-::selection{background:#CDEEE7;}
+::selection{background:#D3DFFB;}
 :focus-visible{outline:2px solid var(--blue-2);outline-offset:2px;}
 ::-webkit-scrollbar{width:10px;height:10px;}
 ::-webkit-scrollbar-thumb{background:#D3D8DE;border-radius:10px;border:2px solid var(--bg);}
@@ -77,7 +77,7 @@ input,select,textarea{font-family:var(--font-body);}
   background:linear-gradient(140deg,var(--blue-2),var(--blue) 60%,var(--primary-ink));
   display:flex;align-items:center;justify-content:center;
   font-family:var(--font-head);font-weight:800;font-size:16px;color:#fff;
-  box-shadow:0 6px 14px -4px rgba(14,122,107,.55), inset 0 1px 0 rgba(255,255,255,.3);
+  box-shadow:0 6px 14px -4px rgba(30,58,138,.55), inset 0 1px 0 rgba(255,255,255,.3);
 }
 .brand-logo{width:38px;height:38px;object-fit:contain;flex:0 0 38px;border-radius:10px;border:1px solid var(--line);background:#fff;}
 .brand-text{min-width:0;}
@@ -89,7 +89,7 @@ input,select,textarea{font-family:var(--font-body);}
   transition:background .15s,border-color .15s;
 }
 .company-switch-btn .cs-left{display:flex;align-items:center;gap:8px;min-width:0;}
-.company-switch-btn .cs-dot{width:8px;height:8px;border-radius:50%;background:var(--blue-2);box-shadow:0 0 0 3px rgba(19,160,140,.18);flex:0 0 8px;}
+.company-switch-btn .cs-dot{width:8px;height:8px;border-radius:50%;background:var(--blue-2);box-shadow:0 0 0 3px rgba(47,91,211,.18);flex:0 0 8px;}
 .company-switch-btn .cs-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .company-switch-btn:hover{background:#fff;border-color:var(--line);}
 .nav-group{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9AA5B1;padding:12px 10px 6px;}
@@ -162,7 +162,7 @@ input,select,textarea{font-family:var(--font-body);}
 }
 .btn:hover{border-color:#C9D0D8;background:#FAFBFC;}
 .btn:active{transform:scale(.97);}
-.btn-primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 1px 2px rgba(10,92,81,.3), inset 0 1px 0 rgba(255,255,255,.15);}
+.btn-primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 1px 2px rgba(21,44,110,.3), inset 0 1px 0 rgba(255,255,255,.15);}
 .btn-primary:hover{background:var(--primary-ink);border-color:var(--primary-ink);color:#fff;}
 .btn-navy{background:var(--navy);border-color:var(--navy);color:#fff;}
 .btn-navy:hover{background:var(--navy-2);border-color:var(--navy-2);color:#fff;}
@@ -183,7 +183,7 @@ table.docs-table td[data-label="Client"]{white-space:normal;min-width:130px;max-
 .remark-cell:hover{color:var(--blue);}
 table.docs-table tr.month-row td{background:#F7F9FA;color:var(--navy);font-weight:700;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:9px 12px;border-bottom:1px solid var(--line);}
 table.docs-table tr.month-row:hover{background:transparent;}
-table.docs-table tr.sum-row td{background:var(--blue-light);color:var(--primary-ink);font-weight:700;border-top:1px solid #CBE7E1;border-bottom:1px solid #CBE7E1;}
+table.docs-table tr.sum-row td{background:var(--blue-light);color:var(--primary-ink);font-weight:700;border-top:1px solid #CCD9F6;border-bottom:1px solid #CCD9F6;}
 table.docs-table tr.sum-row.grand td{background:var(--navy);color:#fff;border-color:var(--navy);}
 table.docs-table tr.sum-row .sum-note{font-weight:500;font-size:11px;opacity:.75;margin-left:6px;}
 table.docs-table .row-actions{display:flex;flex-wrap:nowrap;gap:4px;align-items:center;justify-content:flex-end;}
@@ -218,7 +218,7 @@ input[type=text],input[type=number],input[type=date],input[type=email],input[typ
 }
 input::placeholder,textarea::placeholder{color:#A3ADB8;}
 input:hover,select:hover,textarea:hover{border-color:#C6CDD5;}
-input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 0 0 4px rgba(19,160,140,.14);}
+input:focus,select:focus,textarea:focus{border-color:var(--blue-2);box-shadow:0 0 0 4px rgba(47,91,211,.14);}
 select{appearance:none;-webkit-appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23677585' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;background-size:16px;}
 input[type=checkbox],input[type=radio]{accent-color:var(--blue);}
 textarea{resize:vertical;min-height:72px;}
@@ -235,7 +235,7 @@ thead th{
 }
 tbody td{padding:11px 12px;border-bottom:1px solid var(--line-2);vertical-align:middle;}
 tbody tr{transition:background .12s var(--ease);}
-tbody tr:hover{background:#F8FBFA;}
+tbody tr:hover{background:#F7F9FE;}
 tbody tr:last-child td{border-bottom:none;}
 .num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;font-weight:500;}
 .tfoot-row td{background:var(--grey-bg);font-weight:800;border-top:1px solid var(--line);color:var(--navy);}
@@ -288,7 +288,7 @@ tbody tr:last-child td{border-bottom:none;}
 
 .toast-wrap{position:fixed;bottom:22px;right:22px;z-index:200;display:flex;flex-direction:column;gap:8px;align-items:flex-end;}
 .toast{background:var(--navy);color:#fff;padding:12px 16px 12px 14px;border-radius:12px;font-size:13px;font-weight:500;box-shadow:var(--shadow-lg);animation:slideIn .25s var(--ease);display:flex;align-items:center;gap:9px;max-width:380px;}
-.toast::before{content:"";width:8px;height:8px;border-radius:50%;background:#7FD8C7;flex:0 0 8px;}
+.toast::before{content:"";width:8px;height:8px;border-radius:50%;background:#8FB0FF;flex:0 0 8px;}
 .toast.error::before{background:#FF8A80;}
 .toast.success::before{background:#5EE38F;}
 @keyframes slideIn{from{transform:translateY(14px);opacity:0;}to{transform:none;opacity:1;}}
@@ -300,7 +300,7 @@ tbody tr:last-child td{border-bottom:none;}
 .custom-field-row input{flex:1;}
 
 .boot-loading{min-height:100vh;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:var(--bg);}
-.boot-spinner{width:34px;height:34px;border-radius:50%;border:3px solid #D6E9E5;border-top-color:var(--blue);animation:spin .8s linear infinite;}
+.boot-spinner{width:34px;height:34px;border-radius:50%;border:3px solid #D6E0F7;border-top-color:var(--blue);animation:spin .8s linear infinite;}
 @keyframes spin{to{transform:rotate(360deg);}}
 
 /* PIN gate */
@@ -308,19 +308,19 @@ tbody tr:last-child td{border-bottom:none;}
 .gate-art{
   position:relative;overflow:hidden;color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;
   background:
-    radial-gradient(600px 380px at 20% 10%, rgba(127,216,199,.35), transparent 60%),
-    radial-gradient(700px 500px at 90% 100%, rgba(19,160,140,.45), transparent 60%),
-    linear-gradient(155deg,#0B3B35 0%,#0E5A50 55%,#0E7A6B 100%);
+    radial-gradient(600px 380px at 20% 10%, rgba(120,160,255,.35), transparent 60%),
+    radial-gradient(700px 500px at 90% 100%, rgba(47,91,211,.45), transparent 60%),
+    linear-gradient(155deg,#071534 0%,#0F2557 55%,#1E3A8A 100%);
 }
 .gate-art::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);}
 .gate-art > *{position:relative;z-index:1;}
 .gate-art .ga-brand{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-weight:800;font-size:18px;}
 .gate-art .ga-brand .brand-badge{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);}
 .gate-art h1{color:#fff;font-size:38px;line-height:1.12;font-weight:800;max-width:440px;}
-.gate-art p{color:#BFE6DE;font-size:14.5px;line-height:1.6;max-width:420px;margin:14px 0 0;}
+.gate-art p{color:#C3D3F7;font-size:14.5px;line-height:1.6;max-width:420px;margin:14px 0 0;}
 .gate-art .ga-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px;}
 .gate-art .ga-chips span{font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);}
-.gate-art .ga-foot{font-size:12px;color:#9FD3C8;}
+.gate-art .ga-foot{font-size:12px;color:#9DB4E8;}
 .gate-side{display:flex;align-items:center;justify-content:center;padding:32px 20px;}
 .gate-card{max-width:360px;width:100%;animation:gateIn .35s var(--ease);}
 @keyframes gateIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
@@ -340,7 +340,7 @@ tbody tr:last-child td{border-bottom:none;}
 .chart-bars{display:flex;align-items:flex-end;gap:8px;height:184px;padding-top:24px;position:relative;}
 .chart-bar{flex:1;max-width:56px;margin:0 auto;background:linear-gradient(180deg,var(--blue-2),var(--blue));border-radius:7px 7px 3px 3px;position:relative;min-height:3px;transition:filter .15s,transform .15s;transform-origin:bottom;animation:barUp .5s var(--ease) both;}
 .chart-bar:hover{filter:brightness(1.1);}
-.chart-bar.is-max{background:linear-gradient(180deg,#1BC0A8,var(--primary-ink));}
+.chart-bar.is-max{background:linear-gradient(180deg,#3D6BE6,var(--primary-ink));}
 @keyframes barUp{from{transform:scaleY(0);}to{transform:scaleY(1);}}
 .chart-bar .bar-label{position:absolute;bottom:-22px;left:-10px;right:-10px;text-align:center;font-size:10.5px;color:var(--text-muted);font-weight:500;}
 .chart-bar .bar-value{position:absolute;top:-19px;left:-14px;right:-14px;text-align:center;font-size:10px;color:var(--navy);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;}
@@ -384,7 +384,7 @@ tbody tr:last-child td{border-bottom:none;}
   display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--line);border-radius:12px;
   background:#fff;text-align:left;width:100%;transition:all .15s var(--ease);
 }
-.company-list-item:hover{border-color:#B9DDD5;box-shadow:var(--shadow-md);}
+.company-list-item:hover{border-color:#B8C9F2;box-shadow:var(--shadow-md);}
 .company-list-item.active{border-color:var(--blue);background:var(--blue-light);}
 .company-list-logo{width:36px;height:36px;object-fit:contain;border-radius:9px;flex:0 0 36px;background:#fff;}
 .company-list-badge{
@@ -398,14 +398,14 @@ tbody tr:last-child td{border-bottom:none;}
   flex:1;min-width:120px;padding:13px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
   font-weight:700;font-size:13px;color:var(--text-muted);text-align:center;transition:all .16s var(--ease);
 }
-.doctype-picker button:hover{border-color:#B9DDD5;color:var(--primary-ink);}
-.doctype-picker button.active{border-color:var(--blue);color:var(--primary-ink);background:var(--blue-light);box-shadow:0 0 0 3px rgba(19,160,140,.12);}
+.doctype-picker button:hover{border-color:#B8C9F2;color:var(--primary-ink);}
+.doctype-picker button.active{border-color:var(--blue);color:var(--primary-ink);background:var(--blue-light);box-shadow:0 0 0 3px rgba(47,91,211,.12);}
 .invoice-form-grid{display:grid;grid-template-columns:1fr 330px;gap:18px;align-items:start;}
 
 .theme-picker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;}
 .theme-swatch{border:1.5px solid var(--line);border-radius:12px;padding:0;overflow:hidden;background:#fff;text-align:left;transition:all .16s var(--ease);cursor:pointer;}
-.theme-swatch:hover{border-color:#B9DDD5;transform:translateY(-1px);box-shadow:var(--shadow-md);}
-.theme-swatch.active{border-color:var(--blue);box-shadow:0 0 0 3px rgba(19,160,140,.15);}
+.theme-swatch:hover{border-color:#B8C9F2;transform:translateY(-1px);box-shadow:var(--shadow-md);}
+.theme-swatch.active{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,91,211,.15);}
 .theme-swatch-preview{padding:10px;background:#FAFBFC;}
 .theme-swatch-bar{height:14px;border-radius:3px;margin-bottom:6px;}
 .theme-swatch-lines{display:flex;flex-direction:column;gap:4px;}
@@ -414,6 +414,16 @@ tbody tr:last-child td{border-bottom:none;}
 .theme-swatch-check{padding:0 10px 8px;font-size:11px;font-weight:700;color:var(--blue);}
 .sticky-bottom-bar{display:none;}
 .bottom-nav{display:none;}
+
+.row-menu{position:relative;display:inline-block;}
+.row-menu-list{display:none;position:fixed;z-index:90;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-lg);padding:6px;min-width:180px;}
+.row-menu.open .row-menu-list{display:block;animation:modalIn .14s var(--ease);}
+.row-menu.open .row-menu-trigger{border-color:var(--blue);color:var(--blue);}
+.row-menu-list button{display:block;width:100%;text-align:left;background:none;border:none;padding:8px 10px;border-radius:8px;font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;}
+.row-menu-list button:hover{background:var(--blue-light);color:var(--blue);}
+.row-menu-list button.danger{color:var(--red);}
+.row-menu-list button.danger:hover{background:var(--red-bg);color:var(--red);}
+.row-menu-sep{height:1px;background:var(--line);margin:5px 4px;}
 
 /* ============================================================
    RESPONSIVE
@@ -491,7 +501,7 @@ tbody tr:last-child td{border-bottom:none;}
   table.docs-table .row-actions{flex-wrap:wrap;justify-content:flex-start;gap:8px;}
   table.docs-table tr.month-row{background:transparent;border:none;box-shadow:none;padding:8px 2px;margin:14px 0 4px;}
   table.docs-table tr.month-row td{padding:0;background:transparent;}
-  table.docs-table tr.sum-row{background:var(--blue-light);border-color:#CBE7E1;}
+  table.docs-table tr.sum-row{background:var(--blue-light);border-color:#CCD9F6;}
   table.docs-table tr.sum-row.grand{background:var(--navy);border-color:var(--navy);color:#fff;}
   table.docs-table tr.sum-row td{background:transparent;white-space:normal;}
   table.docs-table tr.sum-row td[data-label]::before{color:inherit;opacity:.75;}
@@ -2200,7 +2210,7 @@ async function renderInvoiceForm(mount, actions){
         </div>
 
         <div class="card card-pad" style="margin-bottom:16px;">
-          <div class="section-title">Line Items</div>
+          <div class="section-title">Select Product/Service</div>
           <div class="table-wrap">
           <table class="line-items-table">
             <thead><tr>
@@ -2303,7 +2313,7 @@ function renderLineItems(){
   if(!body) return;
   const gstOn = STATE.settings.gst_registered!==false;
   if(!gstOn) DRAFT.line_items.forEach(li=>li.gstPercent=0);
-  const itemOptions = `<option value="">— custom —</option>` + STATE.items.map(it=>`<option value="${it.id}">${escapeHtml(it.name)}</option>`).join('');
+  const itemOptions = `<option value="">Select Product or Services</option>` + STATE.items.map(it=>`<option value="${it.id}">${escapeHtml(it.name)}</option>`).join('');
   body.innerHTML = DRAFT.line_items.map((li,idx)=>{
     const taxable = (Number(li.qty)||0)*(Number(li.rate)||0);
     return `<tr data-row="${idx}">
@@ -2516,7 +2526,7 @@ function openRecordPaymentModal(){
 async function saveInvoice(){
   if(!DRAFT.client_id){ toast('Please select a client','error'); return; }
   if(!DRAFT.invoice_no.trim()){ toast(`${DOC_TYPES[DRAFT.doc_type].label} number is required`,'error'); return; }
-  if(DRAFT.line_items.every(li=>!li.description.trim())){ toast('Add at least one line item','error'); return; }
+  if(DRAFT.line_items.every(li=>!li.description.trim())){ toast('Kam se kam ek product/service select kijiye','error'); return; }
 
   const t = computeDraftTotals(DRAFT);
   const isProposal = DRAFT.doc_type==='proposal';
@@ -2914,6 +2924,158 @@ function buildGroupedDocRows(list, rowFn){
   return html;
 }
 
+/* ============================================================
+   E-INVOICE (GST IRN) — NIC schema v1.1 JSON for bulk upload
+   ============================================================ */
+function einvEligible(inv){ return ewayEligible(inv); }
+function pad2(n){ return n ? String(n).padStart(2,'0') : ''; }
+function buildEInvoice(inv){
+  const s = STATE.settings||{}, c = clientById(inv.client_id)||{}, ew = ewayDefaults(inv);
+  const errors=[], warnings=[];
+  const inter = inv.supply_type==='inter';
+  const sGstin = String(s.gstin||'').trim().toUpperCase();
+  const bGstin = String(c.gstin||'').trim().toUpperCase();
+  const sSt = ewayStateCode(sGstin,'');
+  const bSt = ewayStateCode(bGstin, c.state);
+  const sPin = ewayPin(s.pincode) || ewayPin((s.address_line1||'')+' '+(s.address_line2||''));
+  const bPin = ewayPin(c.pincode) || ewayPin(c.address);
+  if(!/^\d{2}[A-Z0-9]{13}$/.test(sGstin)) errors.push('Aapki (seller) GSTIN missing/galat hai — Settings me daaliye');
+  if(!c.id) errors.push('Client select nahi hai');
+  if(!/^\d{2}[A-Z0-9]{13}$/.test(bGstin)) errors.push('Client ki GSTIN nahi hai — e-invoice sirf B2B (GST registered buyer) ke liye banta hai');
+  if(!sPin) errors.push('Seller ka PIN code missing — Settings → Business Profile me Pincode daaliye');
+  if(!bPin) errors.push('Client ka PIN code missing (6 digit)');
+  const sLoc = (s.city || (s.address_line2||'').split(',')[0] || '').trim();
+  const bLoc = (c.city||'').trim();
+  if(!sLoc) errors.push('Seller ki City missing — Settings me City daaliye');
+  if(!bLoc) errors.push('Client ki City missing');
+  const sAddr = (s.address_line1||'').trim(), bAddr = (c.address||'').trim();
+  if(sAddr.length<3) errors.push('Seller ka address (Address line 1) missing');
+  if(bAddr.length<3) errors.push('Client ka address missing');
+  if(inter && sSt && bSt && sSt===bSt) warnings.push('Supply type Inter-state hai par seller aur buyer ka state same hai — check kijiye');
+  if(!inter && sSt && bSt && sSt!==bSt) warnings.push('Supply type Intra-state hai par buyer dusre state ka hai — IGST lagna chahiye, check kijiye');
+
+  const lis = (inv.line_items||[]).filter(li=>String(li.description||'').trim());
+  if(!lis.length) errors.push('Koi item nahi hai');
+  let ass=0, cg=0, sg=0, ig=0;
+  const items = lis.map((li,i)=>{
+    const hsn = String(li.hsn||'').replace(/\D/g,'');
+    if(![4,6,8].includes(hsn.length)) errors.push(`HSN galat/missing: "${(li.description||'').slice(0,30)}" (4, 6 ya 8 digit chahiye)`);
+    const qty = Number(li.qty)||0, rate = Number(li.rate)||0, g = Number(li.gstPercent)||0;
+    const tot = r2(qty*rate);
+    const igst = inter ? r2(tot*g/100) : 0;
+    const half = inter ? 0 : r2(tot*g/200);
+    ass += tot; cg += half; sg += half; ig += igst;
+    const isServ = hsn.startsWith('99');
+    return {
+      SlNo:String(i+1), PrdDesc:String(li.description||'').slice(0,300), IsServc:isServ?'Y':'N', HsnCd:hsn,
+      Qty:qty, Unit:(ew.units&&ew.units[li.id]) || (isServ?'OTH':'NOS'), UnitPrice:r2(rate), TotAmt:tot, Discount:0,
+      AssAmt:tot, GstRt:g, IgstAmt:igst, CgstAmt:half, SgstAmt:half, CesRt:0, CesAmt:0, CesNonAdvlAmt:0,
+      StateCesRt:0, StateCesAmt:0, StateCesNonAdvlAmt:0, OthChrg:0, TotItemVal:r2(tot+igst+half+half)
+    };
+  });
+  const rnd = r2(inv.round_off);
+  const totInv = r2(ass+cg+sg+ig+rnd);
+  if(Math.abs(totInv - r2(inv.grand_total)) > 1) warnings.push('Items ka total invoice total se match nahi kar raha — invoice ek baar Edit karke Save kijiye');
+  const ship = inv.ship_to||{};
+  const shipDiffers = inv.ship_same_as_bill===false && (ship.address||ship.pincode);
+  const doc = {
+    Version:'1.1',
+    TranDtls:{TaxSch:'GST', SupTyp:'B2B', RegRev:'N', EcmGstin:null, IgstOnIntra:'N'},
+    DocDtls:{Typ:'INV', No:String(inv.invoice_no||'').slice(0,16), Dt:ewayDmy(inv.invoice_date)},
+    SellerDtls:{Gstin:sGstin, LglNm:(s.business_name||'').slice(0,100), TrdNm:(s.business_name||'').slice(0,100),
+      Addr1:sAddr.slice(0,100), Addr2:(s.address_line2||'').slice(0,100)||undefined, Loc:sLoc.slice(0,50), Pin:sPin, Stcd:pad2(sSt),
+      Ph:String(s.phone||'').replace(/\D/g,'').slice(-12)||undefined, Em:(s.email||'').trim()||undefined},
+    BuyerDtls:{Gstin:bGstin, LglNm:(c.name||'').slice(0,100), TrdNm:(c.name||'').slice(0,100), Pos:pad2(bSt),
+      Addr1:bAddr.slice(0,100), Loc:bLoc.slice(0,50), Pin:bPin, Stcd:pad2(bSt),
+      Ph:String(c.phone||'').replace(/\D/g,'').slice(-12)||undefined, Em:(c.email||'').trim()||undefined},
+    ItemList:items,
+    ValDtls:{AssVal:r2(ass), CgstVal:r2(cg), SgstVal:r2(sg), IgstVal:r2(ig), CesVal:0, StCesVal:0, Discount:0, OthChrg:0, RndOffAmt:rnd, TotInvVal:totInv}
+  };
+  if(shipDiffers){
+    const shPin = ewayPin(ship.pincode), shSt = ewayStateCode(null, ship.state) || bSt;
+    if(!shPin) warnings.push('Ship-to ka PIN missing — ship details JSON me nahi jayengi');
+    else doc.ShipDtls = {LglNm:(c.name||'').slice(0,100), Addr1:String(ship.address||'').slice(0,100), Loc:String(ship.city||bLoc).slice(0,50), Pin:shPin, Stcd:pad2(shSt)};
+  }
+  if(String(inv.invoice_no||'').length>16) warnings.push('Invoice number 16 characters se lamba hai — portal sirf 16 tak leta hai');
+  return {doc, errors:[...new Set(errors)], warnings};
+}
+function einvDownload(docs, filename){
+  const blob = new Blob([JSON.stringify(docs.length===1?docs[0]:docs,null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 2000);
+}
+function openEInvoiceModal(id){
+  const inv = STATE.invoices.find(i=>i.id===id);
+  if(!inv) return;
+  const {doc, errors, warnings} = buildEInvoice(inv);
+  const ew = ewayDefaults(inv);
+  const v = doc.ValDtls;
+  const body = `
+    ${errors.length ? `<div class="eway-banner err"><b>Ye theek kijiye, tabhi JSON banega:</b><ul>${errors.map(e=>`<li>${escapeHtml(e)}</li>`).join('')}</ul></div>`
+      : `<div class="eway-banner ok">✓ Sab details theek hain. JSON download karke IRP portal (einvoice1.gst.gov.in → e-Invoice → Bulk Upload) par upload kijiye.</div>`}
+    ${warnings.length ? `<div class="eway-banner warn"><ul style="margin:0 0 0 18px;">${warnings.map(e=>`<li>${escapeHtml(e)}</li>`).join('')}</ul></div>` : ''}
+    <div class="eway-sec">Summary</div>
+    <div class="eway-unit-row"><span>Invoice</span><b>${escapeHtml(doc.DocDtls.No)} · ${escapeHtml(doc.DocDtls.Dt)}</b></div>
+    <div class="eway-unit-row"><span>Buyer</span><b>${escapeHtml(doc.BuyerDtls.LglNm||'—')} (${escapeHtml(doc.BuyerDtls.Gstin||'no GSTIN')})</b></div>
+    <div class="eway-unit-row"><span>Taxable</span><b>${inr(v.AssVal)}</b></div>
+    <div class="eway-unit-row"><span>${inv.supply_type==='inter'?'IGST':'CGST + SGST'}</span><b>${inr(v.IgstVal+v.CgstVal+v.SgstVal)}</b></div>
+    <div class="eway-unit-row"><span>Total</span><b>${inr(v.TotInvVal)}</b></div>
+    <div class="eway-sec">IRN details (portal se milne ke baad)</div>
+    <div class="field"><label>IRN</label><input id="ei_irn" type="text" value="${escapeHtml(ew.irn||'')}" placeholder="64 character IRN"></div>
+    <div class="field-row">
+      <div class="field"><label>Ack No.</label><input id="ei_ack" type="text" value="${escapeHtml(ew.ack_no||'')}"></div>
+      <div class="field"><label>Ack Date</label><input id="ei_ackdt" type="date" value="${escapeHtml(ew.ack_date||'')}"></div>
+    </div>`;
+  const overlay = openModal('E-Invoice (IRN) — '+escapeHtml(inv.invoice_no), body,
+    `<button class="btn" data-action="close-modal">Close</button>
+     <button class="btn" id="eiSave">Save IRN</button>
+     <button class="btn btn-primary" id="eiDl" ${errors.length?'disabled':''}>⬇ Download JSON</button>`);
+  overlay.querySelector('#eiDl').addEventListener('click', ()=>{
+    if(errors.length) return;
+    einvDownload([doc], `einvoice_${String(inv.invoice_no).replace(/[^\w-]+/g,'_')}.json`);
+    toast('E-Invoice JSON downloaded','success');
+  });
+  overlay.querySelector('#eiSave').addEventListener('click', async ()=>{
+    const eway = Object.assign({}, inv.eway||{}, {
+      irn: document.getElementById('ei_irn').value.trim(),
+      ack_no: document.getElementById('ei_ack').value.trim(),
+      ack_date: document.getElementById('ei_ackdt').value || ''
+    });
+    const {error} = await sb.from('invoices').update({eway}).eq('id', inv.id);
+    if(error){ toast('Failed: '+error.message,'error'); return; }
+    inv.eway = eway; closeModal(); toast('IRN saved','success');
+    if(STATE.view==='invoices') renderInvoicesTable();
+  });
+}
+
+/* Row action menu — opens on hover (and on tap for touch screens) */
+let ROW_MENU_TIMER = null;
+function closeRowMenus(){ document.querySelectorAll('.row-menu.open').forEach(m=>m.classList.remove('open')); }
+function bindRowMenus(root){
+  root.querySelectorAll('.row-menu').forEach(menu=>{
+    const trig = menu.querySelector('.row-menu-trigger'), list = menu.querySelector('.row-menu-list');
+    const place = ()=>{
+      const r = trig.getBoundingClientRect();
+      list.style.minWidth = '180px';
+      menu.classList.add('open');
+      const lh = list.offsetHeight, lw = list.offsetWidth;
+      let top = r.bottom + 4; if(top + lh > window.innerHeight - 8) top = Math.max(8, r.top - lh - 4);
+      let left = r.right - lw; if(left < 8) left = 8;
+      list.style.top = top+'px'; list.style.left = left+'px';
+    };
+    const open = ()=>{ clearTimeout(ROW_MENU_TIMER); closeRowMenus(); place(); };
+    const close = ()=>{ ROW_MENU_TIMER = setTimeout(()=>menu.classList.remove('open'), 160); };
+    menu.addEventListener('mouseenter', open);
+    menu.addEventListener('mouseleave', close);
+    list.addEventListener('mouseenter', ()=>clearTimeout(ROW_MENU_TIMER));
+    trig.addEventListener('click', e=>{ e.stopPropagation(); if(menu.classList.contains('open')) menu.classList.remove('open'); else open(); });
+    list.addEventListener('click', ()=>menu.classList.remove('open'));
+  });
+}
+document.addEventListener('click', e=>{ if(!e.target.closest('.row-menu')) closeRowMenus(); });
+window.addEventListener('scroll', closeRowMenus, {passive:true, capture:true});
+
 function renderInvoicesTable(){
   const wrap = document.getElementById('invoicesTableWrap');
   const list = getFilteredInvoicesForList();
@@ -2931,14 +3093,14 @@ function renderInvoicesTable(){
           const type = docType(inv);
           const convertBtns = [];
           if(type==='proposal' && !inv.cancelled){
-            convertBtns.push(`<button class="btn btn-sm" data-action="convert-row" data-id="${inv.id}" data-target="proforma">→ Proforma</button>`);
-            convertBtns.push(`<button class="btn btn-sm" data-action="convert-row" data-id="${inv.id}" data-target="invoice">→ Invoice</button>`);
+            convertBtns.push(`<button data-action="convert-row" data-id="${inv.id}" data-target="proforma">→ Convert to Proforma</button>`);
+            convertBtns.push(`<button data-action="convert-row" data-id="${inv.id}" data-target="invoice">→ Convert to Tax Invoice</button>`);
           } else if(type==='proforma' && !inv.cancelled){
-            convertBtns.push(`<button class="btn btn-sm" data-action="convert-row" data-id="${inv.id}" data-target="invoice">→ Invoice</button>`);
+            convertBtns.push(`<button data-action="convert-row" data-id="${inv.id}" data-target="invoice">→ Convert to Tax Invoice</button>`);
           }
           return `<tr>
             <td data-label="Type">${docTypeBadge(inv)}</td>
-            <td data-label="Number" style="font-family:var(--font-mono);">${escapeHtml(inv.invoice_no)}${inv.eway&&inv.eway.ewb_no?`<br><span class="ewb-tag" title="E-Way Bill No.">EWB ${escapeHtml(inv.eway.ewb_no)}</span>`:''}</td>
+            <td data-label="Number" style="font-family:var(--font-mono);">${escapeHtml(inv.invoice_no)}${inv.eway&&inv.eway.ewb_no?`<br><span class="ewb-tag" title="E-Way Bill No.">EWB ${escapeHtml(inv.eway.ewb_no)}</span>`:''}${inv.eway&&inv.eway.irn?`<br><span class="ewb-tag" style="background:var(--blue-light);color:var(--blue);" title="IRN ${escapeHtml(inv.eway.irn)}">IRN ✓${inv.eway.ack_no?' '+escapeHtml(inv.eway.ack_no):''}</span>`:''}</td>
             <td data-label="Date">${fmtDate(inv.invoice_date)}</td>
             <td data-label="Client">${escapeHtml(c?c.name:'—')}</td>
             <td data-label="Sales" class="num">${inr(inv.grand_total)}</td>
@@ -2947,15 +3109,21 @@ function renderInvoicesTable(){
             <td data-label="Status">${statusBadge(inv._status)}</td>
             <td data-label="Remark"><div class="remark-cell ${inv.notes?'':'empty'}" data-action="edit-remark" data-id="${inv.id}" title="${escapeHtml(inv.notes||'Click to add remark')}">${inv.notes?escapeHtml(inv.notes):'＋ Add remark'}</div></td>
             <td>
-              <div class="btn-row row-actions">
-                <button class="btn btn-sm" data-action="view-pdf" data-id="${inv.id}">👁 View</button>
-                <button class="btn btn-sm" data-action="edit-invoice" data-id="${inv.id}">Edit</button>
-                <button class="btn btn-sm" data-action="print-invoice" data-id="${inv.id}">Print</button>
-                ${ewayEligible(inv) ? `<button class="btn btn-sm" data-action="eway-row" data-id="${inv.id}">🚚 E-Way${inv.eway&&inv.eway.ewb_no?' ✓':''}</button>` : ''}
-                <button class="btn btn-sm" data-action="dup-invoice" data-id="${inv.id}">Duplicate</button>
-                ${convertBtns.join('')}
-                ${!inv.cancelled ? `<button class="btn btn-sm btn-danger" data-action="cancel-invoice" data-id="${inv.id}">Cancel</button>` : `<button class="btn btn-sm" data-action="restore-invoice" data-id="${inv.id}">Restore</button>`}
-                <button class="btn btn-sm btn-danger" data-action="delete-invoice" data-id="${inv.id}">Delete</button>
+              <div class="row-actions">
+                <button class="btn btn-sm" data-action="view-pdf" data-id="${inv.id}">View</button>
+                <div class="row-menu">
+                  <button class="btn btn-sm row-menu-trigger" type="button" aria-label="More actions">Actions <span style="font-size:10px;opacity:.7;">▼</span></button>
+                  <div class="row-menu-list">
+                    <button data-action="edit-invoice" data-id="${inv.id}">✎ Edit</button>
+                    <button data-action="print-invoice" data-id="${inv.id}">🖨 Print / PDF</button>
+                    ${ewayEligible(inv) ? `<button data-action="eway-row" data-id="${inv.id}">🚚 E-Way Bill${inv.eway&&inv.eway.ewb_no?' ✓':''}</button>` : ''}
+                    ${einvEligible(inv) ? `<button data-action="einv-row" data-id="${inv.id}">🧾 E-Invoice (IRN)${inv.eway&&inv.eway.irn?' ✓':''}</button>` : ''}
+                    ${convertBtns.join('')}
+                    ${inv.cancelled ? `<button data-action="restore-invoice" data-id="${inv.id}">↺ Restore</button>` : ''}
+                    <div class="row-menu-sep"></div>
+                    <button class="danger" data-action="delete-invoice" data-id="${inv.id}">🗑 Delete</button>
+                  </div>
+                </div>
               </div>
             </td>
           </tr>`;
@@ -2966,20 +3134,14 @@ function renderInvoicesTable(){
   `;
   wrap.querySelectorAll('[data-action="edit-invoice"]').forEach(b=>b.addEventListener('click', ()=>{ STATE.editingInvoiceId=b.dataset.id; DRAFT=null; navigate('invoice-form',{keepEditing:true}); }));
   wrap.querySelectorAll('[data-action="eway-row"]').forEach(b=>b.addEventListener('click', ()=>openEwayModal(b.dataset.id)));
+  wrap.querySelectorAll('[data-action="einv-row"]').forEach(b=>b.addEventListener('click', ()=>openEInvoiceModal(b.dataset.id)));
+  bindRowMenus(wrap);
   wrap.querySelectorAll('[data-action="view-pdf"]').forEach(b=>b.addEventListener('click', ()=>printInvoiceById(b.dataset.id, STATE.settings.show_signature_default, undefined, 'preview')));
   wrap.querySelectorAll('[data-action="edit-remark"]').forEach(b=>b.addEventListener('click', ()=>openRemarkModal(b.dataset.id)));
   wrap.querySelectorAll('[data-action="print-invoice"]').forEach(b=>b.addEventListener('click', ()=>printInvoiceById(b.dataset.id, STATE.settings.show_signature_default)));
-  wrap.querySelectorAll('[data-action="dup-invoice"]').forEach(b=>b.addEventListener('click', ()=>duplicateInvoice(b.dataset.id)));
   wrap.querySelectorAll('[data-action="convert-row"]').forEach(b=>b.addEventListener('click', ()=>{
     confirmDialog(`Create a new ${DOC_TYPES[b.dataset.target].label} from this document? A fresh number will be generated.`, ()=>{
       convertDocument(b.dataset.id, b.dataset.target);
-    });
-  }));
-  wrap.querySelectorAll('[data-action="cancel-invoice"]').forEach(b=>b.addEventListener('click', ()=>{
-    confirmDialog('Mark this as cancelled? It will be excluded from ledger and sales totals but kept on record.', async ()=>{
-      const {error} = await sb.from('invoices').update({cancelled:true}).eq('id', b.dataset.id);
-      if(error) return toast('Failed: '+error.message,'error');
-      await fetchInvoices(); renderInvoicesTable(); toast('Cancelled','success');
     });
   }));
   wrap.querySelectorAll('[data-action="restore-invoice"]').forEach(b=>b.addEventListener('click', async ()=>{
